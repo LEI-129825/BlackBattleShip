@@ -26,20 +26,11 @@
         },
         {
           "id": "9dda8314-79a3-470e-a261-14a6213d9916",
-          "comment": "Aceitar o consentimento de cookies",
-          "command": "click",
-          "target": "css=.fc-cta-consent > .fc-button-label",
-          "targets": [
-            [
-              "css=.fc-cta-consent > .fc-button-label",
-              "css:finder"
-            ],
-            [
-              "xpath=//p[contains(.,'Consent')]",
-              "xpath:innerText"
-            ]
-          ],
-          "value": ""
+          "comment": "Aceitar o consentimento de cookies (se o aviso aparecer)",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
         },
         {
           "id": "351a23b3-5e10-4e82-a153-729591d11f8b",
