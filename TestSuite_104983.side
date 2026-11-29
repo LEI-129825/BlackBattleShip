@@ -1,0 +1,161 @@
+{
+  "id": "1181a43f-cea8-409c-bcb3-14fa8b63d9c1",
+  "version": "2.0",
+  "name": "TestSuite_104983",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "493bb8c9-1c0d-4608-8c3d-ebe3eabf15e2",
+      "name": "UserStoryTest14",
+      "commands": [
+        {
+          "id": "04a61266-4357-4454-83d5-6909484bc2bd",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6ec072f0-a66f-4c73-8a2c-dc70598e9e65",
+          "comment": "Definir o tamanho da janela do browser",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d48102f5-14b1-4bfe-b480-e468a891fa34",
+          "comment": "Aceitar o consentimento de cookies",
+          "command": "click",
+          "target": "css=.fc-cta-consent > .fc-button-label",
+          "targets": [
+            [
+              "css=.fc-cta-consent > .fc-button-label",
+              "css:finder"
+            ],
+            [
+              "xpath=//p[contains(.,'Consent')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "49f359f5-8925-4ce3-b8ae-0da5ad0764bd",
+          "comment": "Verificar que existe a secção RANKA",
+          "command": "verifyText",
+          "target": "css=.area-ranka > label",
+          "targets": [
+            [
+              "css=.area-ranka > label",
+              "css:finder"
+            ],
+            [
+              "xpath=//label[contains(.,'RANKA')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": "RANKA"
+        },
+        {
+          "id": "99f083fd-73ed-44cd-9168-422a90519bd1",
+          "comment": "Verificar o texto General ranking since 30 days",
+          "command": "verifyElementPresent",
+          "target": "xpath=//div[contains(@class,'area-ranka')]//p[contains(.,'General ranking since 30 days')]",
+          "targets": [
+            [
+              "xpath=//div[contains(@class,'area-ranka')]//p[contains(.,'General ranking since 30 days')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "eec059e2-e41a-439f-86fe-670a7f5edcd0",
+          "comment": "Verificar a posição da primeira linha do ranking",
+          "command": "verifyText",
+          "target": "css=.area-ranka tr.item:nth-child(2) > td:nth-child(1)",
+          "targets": [
+            [
+              "css=.area-ranka tr.item:nth-child(2) > td:nth-child(1)",
+              "css:finder"
+            ]
+          ],
+          "value": "1."
+        },
+        {
+          "id": "71c332bd-789f-4c01-b194-486051cdf28c",
+          "comment": "Verificar que a primeira linha mostra o nome do jogador",
+          "command": "verifyElementPresent",
+          "target": "css=.area-ranka tr.item:nth-child(2) .player-name",
+          "targets": [
+            [
+              "css=.area-ranka tr.item:nth-child(2) .player-name",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "87f34b78-dee7-4b8c-802c-d94c717eec2f",
+          "comment": "Verificar que a primeira linha mostra a pontuação",
+          "command": "verifyElementPresent",
+          "target": "css=.area-ranka tr.item:nth-child(2) > td.text-end",
+          "targets": [
+            [
+              "css=.area-ranka tr.item:nth-child(2) > td.text-end",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "e78d14ac-31ee-42d7-aed2-6a9a40a991f8",
+          "comment": "Clicar no link Learn more da secção RANKA",
+          "command": "click",
+          "target": "css=.area-ranka a[href='/en/blog/ranka']",
+          "targets": [
+            [
+              "css=.area-ranka a[href='/en/blog/ranka']",
+              "css:attributes"
+            ],
+            [
+              "linkText=Learn more",
+              "linkText"
+            ],
+            [
+              "xpath=//a[contains(.,'Learn more')]",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "359ad0d5-b9b7-4340-9c4d-34954dfe7a61",
+          "comment": "Verificar que abriu a página do RANKA",
+          "command": "assertTitle",
+          "target": "Ranka - papergames.io",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "39c12057-472c-4d3b-9e33-477e4d447c7d",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "493bb8c9-1c0d-4608-8c3d-ebe3eabf15e2"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/en/battleship"
+  ],
+  "plugins": []
+}
