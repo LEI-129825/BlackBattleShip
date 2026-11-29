@@ -139,6 +139,177 @@
           "value": ""
         }
       ]
+    },
+    {
+      "id": "922385b2-1678-4408-b83c-74f7745571e8",
+      "name": "UserStoryTest19",
+      "commands": [
+        {
+          "id": "e33c96ca-198b-4352-84de-76769c440f0e",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fcceadac-1991-4f20-9aef-e15ea34898fc",
+          "comment": "Definir o tamanho da janela do browser",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9558b95b-b7cd-4162-834e-e8b18b703408",
+          "comment": "Aceitar o consentimento de cookies (se o aviso aparecer)",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "9ff8b07b-6c4e-4a73-81b0-d8c0efde60a9",
+          "comment": "Verificar que o menu lateral tem a secção Games",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]/caption",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]/caption",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8136d1e4-3583-4261-86e3-0b3f2c757130",
+          "comment": "Verificar que o Battleship está destacado na secção Games",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[@aria-current='page' and normalize-space()='Battleship']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[@aria-current='page' and normalize-space()='Battleship']",
+              "xpath:attributes"
+            ],
+            [
+              "css=a.nav-link-active[href='/en/battleship']",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "1dd05b55-47f8-4a6e-983c-6f450d237450",
+          "comment": "Verificar que o jogo Tic Tac Toe está listado",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Tic Tac Toe']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Tic Tac Toe']",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "b2990c39-381a-478a-9bef-99ea6f6210c7",
+          "comment": "Verificar que o jogo Connect 4 está listado",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Connect 4']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Connect 4']",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "c1321e20-d111-4bf4-9c59-d29474d06be3",
+          "comment": "Verificar que o jogo Gomoku está listado",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Gomoku']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Gomoku']",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "6adae4cb-0e34-435b-a784-81b265a145b6",
+          "comment": "Verificar que o jogo Chess está listado",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Chess']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Chess']",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "1284c3f6-9574-4384-aedf-43d8891e9346",
+          "comment": "Verificar que o jogo Checkers está listado",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Checkers']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Checkers']",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "bb803c48-0bbc-40a5-8586-e93ebb8e7c29",
+          "comment": "Clicar no jogo Connect 4 da secção Games",
+          "command": "click",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Connect 4']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Connect 4']",
+              "xpath:link"
+            ],
+            [
+              "linkText=Connect 4",
+              "linkText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "3b414df5-ec4e-44f4-82ec-eafa86045428",
+          "comment": "Esperar que a página do Connect 4 carregue",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8bc20152-4688-4cdb-bedf-50c54d4faf88",
+          "comment": "Verificar que o Connect 4 passou a estar destacado",
+          "command": "verifyElementPresent",
+          "target": "css=a.nav-link-active[href='/en/connect4']",
+          "targets": [
+            [
+              "css=a.nav-link-active[href='/en/connect4']",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "217568aa-f496-480a-bfa1-73ab4c42c0bb",
+          "comment": "Verificar que o título da página tem o nome do jogo",
+          "command": "assertTitle",
+          "target": "Connect 4 Online: Free Connect Four Game - papergames.io",
+          "targets": [],
+          "value": ""
+        }
+      ]
     }
   ],
   "suites": [
@@ -149,7 +320,8 @@
       "parallel": false,
       "timeout": 300,
       "tests": [
-        "493bb8c9-1c0d-4608-8c3d-ebe3eabf15e2"
+        "493bb8c9-1c0d-4608-8c3d-ebe3eabf15e2",
+        "922385b2-1678-4408-b83c-74f7745571e8"
       ]
     }
   ],
