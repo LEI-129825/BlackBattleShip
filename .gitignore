@@ -40,4 +40,3 @@ build/
 ### Generated / local ###
 .idea/workspace.xml
 allure-results/
-reports/
