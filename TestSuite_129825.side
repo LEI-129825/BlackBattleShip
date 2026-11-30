@@ -509,6 +509,220 @@
           "value": ""
         }
       ]
+    },
+    {
+      "id": "4c2eabf8-c4b7-40c4-84d6-4a139aa4a8da",
+      "name": "UserStoryTest7",
+      "commands": [
+        {
+          "id": "d7845af1-59cb-46b5-a891-8c4716efa2b8",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "588fb1cc-204b-451b-ba32-d94ac006c1a9",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c70bf78d-b13f-4684-bbe3-d9dbfb83dcb1",
+          "comment": "Aceitar os cookies, se a janela aparecer",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "2272d5a0-4267-429b-ba9b-8e0931bba5b0",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "25f4eb1a-afed-455d-97b3-20244911ac6d",
+          "comment": "Começar uma partida contra o robot",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e8c3ee7f-a9b6-487b-b6bb-cf78fcf23253",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-guest-registration-dialog input[placeholder='Nickname']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2c464e52-4fa7-4793-a04a-c575e0f553f2",
+          "comment": "",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input[placeholder='Nickname']",
+          "targets": [],
+          "value": "Tester129825"
+        },
+        {
+          "id": "16ccc67e-9fe4-4bdf-aca3-010a6e021b68",
+          "comment": "",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "74a70941-34b5-4b8e-a298-1124ff8c535c",
+          "comment": "CA7.1 – os navios aparecem sem nenhuma ação minha",
+          "command": "waitForElementPresent",
+          "target": "css=#battleships .current-player table.table-board td .ship-cell",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "6833ca61-8efa-43c6-9190-93ddaab950b2",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7d75c47b-d154-458d-85ad-08ace24b2fd1",
+          "comment": "",
+          "command": "verifyText",
+          "target": "css=#battleships .current-player .header",
+          "targets": [],
+          "value": "Your boats"
+        },
+        {
+          "id": "cae56aee-00e8-4343-815d-172f994ff5bd",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return document.querySelectorAll('#battleships .current-player table.table-board td .ship-cell').length",
+          "targets": [],
+          "value": "casasComNavio"
+        },
+        {
+          "id": "1032ccdf-066c-49e2-b5ec-3327caf7d76e",
+          "comment": "CA7.1 – a frota (17 casas) já está colocada",
+          "command": "assert",
+          "target": "casasComNavio",
+          "targets": [],
+          "value": "17"
+        },
+        {
+          "id": "10cf97c9-c77f-4fae-aa5c-4ce74003b3be",
+          "comment": "CA7.2 – navios em linha reta, dentro da grelha, sem sobreposição, tamanhos 2,3,3,4,5",
+          "command": "executeScript",
+          "target": "var s={};[...document.querySelectorAll('#battleships .current-player table.table-board td')].filter(td=>td.querySelector('.ship-cell')).forEach(td=>{var k=td.className.split(' ');var m=k[0].match(/cell-(\\d+)-(\\d+)/);(s[k[1]]=s[k[1]]||[]).push([+m[1],+m[2]])});var tam=Object.values(s).map(c=>c.length).sort().join(',');var ok=Object.values(s).every(c=>{var r=c.every(x=>x[0]==c[0][0]),k=c.every(x=>x[1]==c[0][1]);if(!r&&!k)return false;var a=c.map(x=>r?x[1]:x[0]);return Math.max(...a)-Math.min(...a)+1==c.length&&c.every(x=>x[0]>=0&&x[0]<10&&x[1]>=0&&x[1]<10)});return ok&&tam=='2,3,3,4,5'",
+          "targets": [],
+          "value": "frotaValida"
+        },
+        {
+          "id": "b07c39c3-f027-484f-afeb-3817e958b7b7",
+          "comment": "",
+          "command": "assert",
+          "target": "frotaValida",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "90dddbd4-9449-4e4c-a353-281e99ec309c",
+          "comment": "CA7.3 – guardar a disposição da 1.ª partida",
+          "command": "executeScript",
+          "target": "return [...document.querySelectorAll('#battleships .current-player table.table-board td')].filter(td=>td.querySelector('.ship-cell')).map(td=>td.className.split(' ')[0]).sort().join(',')",
+          "targets": [],
+          "value": "disposicao1"
+        },
+        {
+          "id": "5e84b085-dd1f-4f6e-b018-35e808856a94",
+          "comment": "",
+          "command": "echo",
+          "target": "Partida 1: ${disposicao1}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5a621309-45d5-4ccb-a8cf-5d5079915db0",
+          "comment": "CA7.3 – voltar à página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0e9e74a4-c9e3-4be8-93ba-01e360ae5604",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eb815651-9b2f-4229-9fd6-379cfbe5357a",
+          "comment": "CA7.3 – começar a 2.ª partida (o nickname já não é pedido)",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c56d0b07-9b91-40d9-aff9-1c8184765823",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=#battleships .current-player table.table-board td .ship-cell",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "991e4d7d-1b7b-415e-bdc6-8f4b140a454a",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "15ba80b5-f51c-468d-9b42-0cc8d33f0eab",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return [...document.querySelectorAll('#battleships .current-player table.table-board td')].filter(td=>td.querySelector('.ship-cell')).map(td=>td.className.split(' ')[0]).sort().join(',')",
+          "targets": [],
+          "value": "disposicao2"
+        },
+        {
+          "id": "43f67e4a-015b-4578-89d1-136fadf2b5eb",
+          "comment": "",
+          "command": "echo",
+          "target": "Partida 2: ${disposicao2}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7d8c3dcc-a33c-4c20-91ee-ef820b8d51ff",
+          "comment": "CA7.3 – a disposição é diferente",
+          "command": "executeScript",
+          "target": "return '${disposicao1}' !== '${disposicao2}'",
+          "targets": [],
+          "value": "disposicaoMudou"
+        },
+        {
+          "id": "bde3efa4-9d06-415d-a697-bd204a37fe4a",
+          "comment": "",
+          "command": "assert",
+          "target": "disposicaoMudou",
+          "targets": [],
+          "value": "true"
+        }
+      ]
     }
   ],
   "suites": [
@@ -521,7 +735,8 @@
       "tests": [
         "bb8f1715-aa17-48a2-814b-7fbfdb2df117",
         "9c8b84c2-071c-426c-b3fb-c19484761fa1",
-        "9ef41204-2d81-47f4-be02-dca08e507e2a"
+        "9ef41204-2d81-47f4-be02-dca08e507e2a",
+        "4c2eabf8-c4b7-40c4-84d6-4a139aa4a8da"
       ]
     }
   ],
