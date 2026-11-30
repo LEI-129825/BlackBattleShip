@@ -310,6 +310,200 @@
           "value": ""
         }
       ]
+    },
+    {
+      "id": "0fe59908-e713-4bb7-9ee5-ba57a0ff08c9",
+      "name": "UserStoryTest16",
+      "commands": [
+        {
+          "id": "50d3d714-3df9-42aa-9ce6-85c02ae832be",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "424a5724-695e-4318-8323-d04f1c421818",
+          "comment": "Definir o tamanho da janela do browser",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ac2b0ef8-a8e9-45aa-a807-1f04ad2e7c6f",
+          "comment": "Aceitar o consentimento de cookies (se o aviso aparecer)",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "d4483bf2-1f25-40bf-8deb-6a20ca4071c8",
+          "comment": "Verificar que o menu lateral tem a opção My tournaments",
+          "command": "verifyText",
+          "target": "css=a[href='/en/t/my-tournaments']",
+          "targets": [
+            [
+              "css=a[href='/en/t/my-tournaments']",
+              "css:attributes"
+            ],
+            [
+              "linkText=My tournaments",
+              "linkText"
+            ]
+          ],
+          "value": "My tournaments"
+        },
+        {
+          "id": "e1360999-0936-4a1e-9ceb-44c2358126ea",
+          "comment": "Esperar que a página do jogo fique pronta",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "341cc2c1-3b90-4792-959f-26a5a50a2013",
+          "comment": "Escolher o modo Play with a friend (para criar uma sessão de convidado)",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "234255c5-562d-42b1-9898-a3382c106964",
+          "comment": "Escrever o nickname no campo Nickname",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input[type='text']",
+          "targets": [
+            [
+              "css=app-guest-registration-dialog input[type='text']",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@type='text']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": "TesteGoncalo"
+        },
+        {
+          "id": "d8f83de0-cb48-459e-88df-fd25b412ce3d",
+          "comment": "Confirmar o nickname com Continue",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog button[type='submit']",
+          "targets": [
+            [
+              "css=app-guest-registration-dialog button[type='submit']",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[contains(.,'Continue')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "69d3befb-79eb-4ae7-bb69-edba0038c152",
+          "comment": "Esperar que a sessão de convidado fique criada",
+          "command": "pause",
+          "target": "4000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2b81cc88-6ed7-480a-80b5-7f9335c8cacb",
+          "comment": "Voltar à página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "304d91a4-9f91-43ec-aac7-e5dce9283e22",
+          "comment": "Esperar que a página do jogo fique pronta",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19e26819-5ca4-44d8-8107-8823007165e6",
+          "comment": "Clicar em My tournaments no menu lateral",
+          "command": "click",
+          "target": "css=a[href='/en/t/my-tournaments']",
+          "targets": [
+            [
+              "css=a[href='/en/t/my-tournaments']",
+              "css:attributes"
+            ],
+            [
+              "linkText=My tournaments",
+              "linkText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "88d4967b-e189-4c09-ad53-11d61ae8a7d8",
+          "comment": "Esperar que a página My tournaments carregue",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d42f30e4-9725-42c3-88d2-fdf37a7eef6b",
+          "comment": "Verificar que abriu a página com o título My tournaments",
+          "command": "verifyText",
+          "target": "css=app-list-tournaments h1",
+          "targets": [
+            [
+              "css=app-list-tournaments h1",
+              "css:finder"
+            ]
+          ],
+          "value": "My tournaments"
+        },
+        {
+          "id": "cf80225d-667e-4a60-a027-b673b87d50bb",
+          "comment": "Verificar a mensagem de que ainda não há torneios",
+          "command": "verifyElementPresent",
+          "target": "xpath=//*[contains(text(), \"You don't have any tournaments yet\")]",
+          "targets": [
+            [
+              "xpath=//*[contains(text(), \"You don't have any tournaments yet\")]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "dbec8f5f-20cc-486f-9be0-31627604abf1",
+          "comment": "Verificar que existe o botão Create tournament",
+          "command": "verifyText",
+          "target": "css=app-list-tournaments a[href='/en/t/create-tournament']",
+          "targets": [
+            [
+              "css=app-list-tournaments a[href='/en/t/create-tournament']",
+              "css:finder"
+            ],
+            [
+              "linkText=Create tournament",
+              "linkText"
+            ]
+          ],
+          "value": "Create tournament"
+        }
+      ]
     }
   ],
   "suites": [
@@ -321,7 +515,8 @@
       "timeout": 300,
       "tests": [
         "493bb8c9-1c0d-4608-8c3d-ebe3eabf15e2",
-        "922385b2-1678-4408-b83c-74f7745571e8"
+        "922385b2-1678-4408-b83c-74f7745571e8",
+        "0fe59908-e713-4bb7-9ee5-ba57a0ff08c9"
       ]
     }
   ],
