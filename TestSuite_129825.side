@@ -169,6 +169,188 @@
           "value": ""
         }
       ]
+    },
+    {
+      "id": "9c8b84c2-071c-426c-b3fb-c19484761fa1",
+      "name": "UserStoryTest13",
+      "commands": [
+        {
+          "id": "44ea3315-4ec5-4fc2-b868-4f9306da1b3d",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6c68f2a4-8132-44d4-b298-539a4666889e",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "80487c64-ebb6-4869-8aa6-b555066b48c8",
+          "comment": "Aceitar os cookies, se a janela aparecer",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "2b2cafe1-273f-4e36-a518-6f3713c98abe",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=div.area-buttons countdown.count-down",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "3e8de392-aef1-446c-83d9-d619f0c991a7",
+          "comment": "CA13.1 – texto Daily leaderboard, ends in",
+          "command": "verifyText",
+          "target": "xpath=//div[contains(@class,'area-buttons')]//span[contains(normalize-space(.), 'Daily leaderboard')]",
+          "targets": [],
+          "value": "Daily leaderboard, ends in"
+        },
+        {
+          "id": "41d77c33-f04e-42d6-b356-029ace9e0378",
+          "comment": "CA13.2 – formato hh:mm:ss",
+          "command": "executeScript",
+          "target": "return /^\\d{2}:\\d{2}:\\d{2}$/.test(document.querySelector('div.area-buttons countdown.count-down').textContent.replace(/\\s/g,''))",
+          "targets": [],
+          "value": "formatoOk"
+        },
+        {
+          "id": "15a56bf3-fdd6-417f-97f0-d71ec8e8309a",
+          "comment": "",
+          "command": "assert",
+          "target": "formatoOk",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "809f452b-6233-4e3f-9790-a9ff15f3ab8d",
+          "comment": "",
+          "command": "executeScript",
+          "target": "var t=document.querySelector('div.area-buttons countdown.count-down').textContent.replace(/\\s/g,'').split(':');return t[0]*3600+t[1]*60+(+t[2])",
+          "targets": [],
+          "value": "segundos1"
+        },
+        {
+          "id": "bd937fca-2603-4ffe-8836-2dad1820aed0",
+          "comment": "",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e5880abc-ffbf-4595-880d-72914c2fd97b",
+          "comment": "CA13.2 – a contagem diminui",
+          "command": "executeScript",
+          "target": "var t=document.querySelector('div.area-buttons countdown.count-down').textContent.replace(/\\s/g,'').split(':');return t[0]*3600+t[1]*60+(+t[2]) < ${segundos1}",
+          "targets": [],
+          "value": "diminuiu"
+        },
+        {
+          "id": "1af991f2-a488-4163-af63-f0bcec9b3280",
+          "comment": "",
+          "command": "assert",
+          "target": "diminuiu",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "2cf35557-3427-4100-b9c1-6e38036ab339",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(1)",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "75c3b913-fd97-4575-b7d6-70290baae69f",
+          "comment": "CA13.3/CA13.4 – a primeira linha é a posição 1",
+          "command": "verifyText",
+          "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(1) > td:nth-child(1)",
+          "targets": [],
+          "value": "1."
+        },
+        {
+          "id": "03cfa6b9-1eb5-4eaa-81fb-c224fb454dd6",
+          "comment": "CA13.3 – nome do jogador",
+          "command": "verifyElementPresent",
+          "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(1) .player-name",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ff893842-01bc-46cd-ab2b-0c4ee296a06e",
+          "comment": "CA13.3 – pontuação",
+          "command": "verifyElementPresent",
+          "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(1) > td.text-end",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "df8d11d8-0fba-47fd-bcb7-76024df361a4",
+          "comment": "CA13.4 – posições consecutivas",
+          "command": "verifyText",
+          "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(2) > td:nth-child(1)",
+          "targets": [],
+          "value": "2."
+        },
+        {
+          "id": "1305d86d-e9b5-4464-9d64-563627f806ef",
+          "comment": "CA13.4 – pontuações não aumentam",
+          "command": "executeScript",
+          "target": "var s=[...document.querySelectorAll('div.area-buttons app-tournament-leaderboard tr.item td.text-end')].map(x=>+x.textContent.trim());return s.every((v,i)=>i==0||v<=s[i-1])",
+          "targets": [],
+          "value": "ordenado"
+        },
+        {
+          "id": "b1f14787-7551-4d16-a100-398ff86cb65b",
+          "comment": "",
+          "command": "assert",
+          "target": "ordenado",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "a503bc7a-f7a5-4f2e-b3dd-6b9844b1b4ed",
+          "comment": "CA13.5 – See all",
+          "command": "click",
+          "target": "xpath=//div[contains(@class,'area-buttons')]//a[normalize-space(.)='See all']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "61690c59-7153-47cc-948c-d67b9214ba0a",
+          "comment": "",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b0265bb3-5f63-4d33-85bb-e7436ecb99d7",
+          "comment": "CA13.5 – abre /en/t/<código>",
+          "command": "executeScript",
+          "target": "return /\\/en\\/t\\/[A-Za-z0-9_-]+$/.test(location.pathname)",
+          "targets": [],
+          "value": "paginaTorneio"
+        },
+        {
+          "id": "5b4abc3d-f520-447e-9a72-9debd023f82a",
+          "comment": "",
+          "command": "assert",
+          "target": "paginaTorneio",
+          "targets": [],
+          "value": "true"
+        }
+      ]
     }
   ],
   "suites": [
@@ -179,7 +361,8 @@
       "parallel": false,
       "timeout": 300,
       "tests": [
-        "bb8f1715-aa17-48a2-814b-7fbfdb2df117"
+        "bb8f1715-aa17-48a2-814b-7fbfdb2df117",
+        "9c8b84c2-071c-426c-b3fb-c19484761fa1"
       ]
     }
   ],
