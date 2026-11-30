@@ -351,6 +351,164 @@
           "value": "true"
         }
       ]
+    },
+    {
+      "id": "9ef41204-2d81-47f4-be02-dca08e507e2a",
+      "name": "UserStoryTest15",
+      "commands": [
+        {
+          "id": "9af6d44e-9e39-431d-b97f-4ad31d8ecfa5",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "05122475-d90f-4bc4-a11e-b9d740faaea8",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eca9a3fa-455f-4c90-8f38-b4ccb9f3053e",
+          "comment": "Aceitar os cookies, se a janela aparecer",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "f3bd2801-bed9-41b9-89bc-7cef54de34e6",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=div.area-buttons a[href*='create-tournament']",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "ca5557dc-10f4-47fe-95f5-5c3b715cc496",
+          "comment": "CA15.1 – existe o botão Create tournament",
+          "command": "verifyText",
+          "target": "css=div.area-buttons a[href*='create-tournament']",
+          "targets": [],
+          "value": "Create tournament"
+        },
+        {
+          "id": "7bc37911-d462-476a-ae09-11a5ef1fa87e",
+          "comment": "CA15.2 – Create tournament",
+          "command": "click",
+          "target": "css=div.area-buttons a[href*='create-tournament']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "63a4b502-a35f-41d5-9111-c5d13c2ab3b4",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=tf-name",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "49d237e4-8f96-4b42-ad80-fafe75d83e2e",
+          "comment": "CA15.2 – abre a página Tournament creation",
+          "command": "verifyText",
+          "target": "css=h1",
+          "targets": [],
+          "value": "Tournament creation"
+        },
+        {
+          "id": "57edc68c-211f-4faa-8fbb-3c7a876afb4f",
+          "comment": "CA15.2 – Battleship selecionado",
+          "command": "verifyText",
+          "target": "css=app-choice-group[formcontrolname='type'] label.choice--selected .choice__label",
+          "targets": [],
+          "value": "Battleship"
+        },
+        {
+          "id": "a7501d68-7e55-4e78-877e-e5577c313175",
+          "comment": "CA15.3 – nome vazio",
+          "command": "verifyValue",
+          "target": "id=tf-name",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a1fa5eff-bd16-41c4-bcf8-635d0aceee48",
+          "comment": "CA15.3 – Create and share desativado",
+          "command": "verifyElementPresent",
+          "target": "css=button.tf__cta-btn[disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ff06f4d8-6915-40e9-8132-7c9d54de565f",
+          "comment": "CA15.3 – indicação para dar um nome",
+          "command": "verifyText",
+          "target": "css=.tf__cta-note",
+          "targets": [],
+          "value": "Add a name — it's what your friends will see."
+        },
+        {
+          "id": "355de029-37f7-4e90-bfa6-cfdcbb5380d7",
+          "comment": "CA15.4 – escrever um nome",
+          "command": "type",
+          "target": "id=tf-name",
+          "targets": [],
+          "value": "Torneio QA 129825"
+        },
+        {
+          "id": "d87243ca-0db8-486c-8e02-f3595cf74a87",
+          "comment": "CA15.4 – Create and share fica ativo (não é clicado)",
+          "command": "verifyElementNotPresent",
+          "target": "css=button.tf__cta-btn[disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69b297d9-9591-4d4e-a1fc-3d0ae7ec7fa0",
+          "comment": "CA15.5 – modo inicial Leaderboard",
+          "command": "verifyText",
+          "target": "css=app-choice-group[arialabel='Tournament type'] label.choice--selected .choice__label",
+          "targets": [],
+          "value": "Leaderboard"
+        },
+        {
+          "id": "31c20675-687a-487d-8ff5-e9b95aed8ed7",
+          "comment": "CA15.5 – escolher Bracket",
+          "command": "click",
+          "target": "xpath=//app-choice-group[@arialabel='Tournament type']//label[.//span[normalize-space(.)='Bracket']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d54dbafd-4b73-448a-8d6c-58cee21e5233",
+          "comment": "CA15.5 – Bracket fica selecionado",
+          "command": "verifyText",
+          "target": "css=app-choice-group[arialabel='Tournament type'] label.choice--selected .choice__label",
+          "targets": [],
+          "value": "Bracket"
+        },
+        {
+          "id": "6663cd62-6525-43d1-9d03-54e594d1ea71",
+          "comment": "",
+          "command": "verifyChecked",
+          "target": "xpath=//app-choice-group[@arialabel='Tournament type']//label[.//span[normalize-space(.)='Bracket']]//input",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "56956df0-dc5e-4937-8003-b669950c7aea",
+          "comment": "CA15.5 – Leaderboard deixa de estar selecionado",
+          "command": "verifyNotChecked",
+          "target": "xpath=//app-choice-group[@arialabel='Tournament type']//label[.//span[normalize-space(.)='Leaderboard']]//input",
+          "targets": [],
+          "value": ""
+        }
+      ]
     }
   ],
   "suites": [
@@ -362,7 +520,8 @@
       "timeout": 300,
       "tests": [
         "bb8f1715-aa17-48a2-814b-7fbfdb2df117",
-        "9c8b84c2-071c-426c-b3fb-c19484761fa1"
+        "9c8b84c2-071c-426c-b3fb-c19484761fa1",
+        "9ef41204-2d81-47f4-be02-dca08e507e2a"
       ]
     }
   ],
