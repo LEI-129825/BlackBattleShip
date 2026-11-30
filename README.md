@@ -11,7 +11,7 @@
 | Pedro Coelho  | 129825 | [LEI-129825](https://github.com/LEI-129825) |
 | Martim Barros | 129873 | [LEI-129873](https://github.com/LEI-129873) |
 | João Almeida  | 129862 | [LEI-129862](https://github.com/LEI-129862) |
-| Gonçalo Sena  | 104893 | [LEI-104893](https://github.com/LEI-104893) |
+| Gonçalo Sena  | 104983 | [LEI-104983](https://github.com/LEI-104983) |
 
 ---
 
@@ -294,7 +294,7 @@ Cada membro testa 4 user stories diferentes, como pede o guião. A distribuiçã
 | Pedro Coelho  | 129825 | [US2](#us2--escolher-um-nickname), [US13](#us13--consultar-a-classificação-diária), [US15](#us15--criar-um-torneio-privado), [US7](#us7--colocação-automática-dos-navios) | 5 |
 | Martim Barros | 129873 | [US1](#us1--jogar-como-convidado), [US6](#us6--ver-o-tabuleiro-e-a-frota), [US3](#us3--jogar-contra-o-robot), [US8](#us8--disparar-sobre-o-adversário) | 5,5 |
 | João Almeida  | 129862 | [US17](#us17--ler-as-regras-do-jogo), [US18](#us18--consultar-as-perguntas-frequentes), [US9](#us9--ver-o-resultado-do-disparo), [US11](#us11--usar-o-míssil-grande) | 6 |
-| Gonçalo Sena  | 104893 | [US14](#us14--consultar-o-ranking-ranka), [US19](#us19--navegar-para-outros-jogos), [US16](#us16--ver-os-meus-torneios), [US4](#us4--jogar-com-um-amigo) | 6 |
+| Gonçalo Sena  | 104983 | [US14](#us14--consultar-o-ranking-ranka), [US19](#us19--navegar-para-outros-jogos), [US16](#us16--ver-os-meus-torneios), [US4](#us4--jogar-com-um-amigo) | 6 |
 
 ---
 

@@ -1,0 +1,698 @@
+{
+  "id": "1181a43f-cea8-409c-bcb3-14fa8b63d9c1",
+  "version": "2.0",
+  "name": "TestSuite_104983",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "493bb8c9-1c0d-4608-8c3d-ebe3eabf15e2",
+      "name": "UserStoryTest14",
+      "commands": [
+        {
+          "id": "2090e9b1-d942-4c66-a633-318fe8ee5187",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c827cf5b-f72b-47ef-b8a8-a17e4e64e6ae",
+          "comment": "Definir o tamanho da janela do browser",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9dda8314-79a3-470e-a261-14a6213d9916",
+          "comment": "Aceitar o consentimento de cookies (se o aviso aparecer)",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "351a23b3-5e10-4e82-a153-729591d11f8b",
+          "comment": "Verificar que existe a secção RANKA",
+          "command": "verifyText",
+          "target": "css=.area-ranka > label",
+          "targets": [
+            [
+              "css=.area-ranka > label",
+              "css:finder"
+            ],
+            [
+              "xpath=//label[contains(.,'RANKA')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": "RANKA"
+        },
+        {
+          "id": "c31df666-5d4b-42a0-a947-b4b41b98002b",
+          "comment": "Verificar o texto General ranking since 30 days",
+          "command": "verifyElementPresent",
+          "target": "xpath=//div[contains(@class,'area-ranka')]//p[contains(.,'General ranking since 30 days')]",
+          "targets": [
+            [
+              "xpath=//div[contains(@class,'area-ranka')]//p[contains(.,'General ranking since 30 days')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "5dfc3170-32a6-460f-9f9f-1fadb20ea96a",
+          "comment": "Verificar a posição da primeira linha do ranking",
+          "command": "verifyText",
+          "target": "css=.area-ranka tr.item:nth-child(2) > td:nth-child(1)",
+          "targets": [
+            [
+              "css=.area-ranka tr.item:nth-child(2) > td:nth-child(1)",
+              "css:finder"
+            ]
+          ],
+          "value": "1."
+        },
+        {
+          "id": "d721a561-cecd-4527-95f6-aa3ff6802307",
+          "comment": "Verificar que a primeira linha mostra o nome do jogador",
+          "command": "verifyElementPresent",
+          "target": "css=.area-ranka tr.item:nth-child(2) .player-name",
+          "targets": [
+            [
+              "css=.area-ranka tr.item:nth-child(2) .player-name",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "25c783fb-2752-4b4d-ace6-2323d2ec3cc2",
+          "comment": "Verificar que a primeira linha mostra a pontuação",
+          "command": "verifyElementPresent",
+          "target": "css=.area-ranka tr.item:nth-child(2) > td.text-end",
+          "targets": [
+            [
+              "css=.area-ranka tr.item:nth-child(2) > td.text-end",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "181743fd-c50c-4a3e-8b54-ae18f43986b3",
+          "comment": "Clicar no link Learn more da secção RANKA",
+          "command": "click",
+          "target": "css=.area-ranka a[href='/en/blog/ranka']",
+          "targets": [
+            [
+              "css=.area-ranka a[href='/en/blog/ranka']",
+              "css:attributes"
+            ],
+            [
+              "linkText=Learn more",
+              "linkText"
+            ],
+            [
+              "xpath=//a[contains(.,'Learn more')]",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "89642882-aebd-4802-a38c-df9b4d920e6f",
+          "comment": "Esperar que a página do RANKA carregue",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c1925d1a-289a-4848-98fa-2713fbdc9c4f",
+          "comment": "Verificar que abriu a página do RANKA",
+          "command": "assertTitle",
+          "target": "Ranka - papergames.io",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "922385b2-1678-4408-b83c-74f7745571e8",
+      "name": "UserStoryTest19",
+      "commands": [
+        {
+          "id": "e33c96ca-198b-4352-84de-76769c440f0e",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fcceadac-1991-4f20-9aef-e15ea34898fc",
+          "comment": "Definir o tamanho da janela do browser",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9558b95b-b7cd-4162-834e-e8b18b703408",
+          "comment": "Aceitar o consentimento de cookies (se o aviso aparecer)",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "9ff8b07b-6c4e-4a73-81b0-d8c0efde60a9",
+          "comment": "Verificar que o menu lateral tem a secção Games",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]/caption",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]/caption",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8136d1e4-3583-4261-86e3-0b3f2c757130",
+          "comment": "Verificar que o Battleship está destacado na secção Games",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[@aria-current='page' and normalize-space()='Battleship']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[@aria-current='page' and normalize-space()='Battleship']",
+              "xpath:attributes"
+            ],
+            [
+              "css=a.nav-link-active[href='/en/battleship']",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "1dd05b55-47f8-4a6e-983c-6f450d237450",
+          "comment": "Verificar que o jogo Tic Tac Toe está listado",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Tic Tac Toe']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Tic Tac Toe']",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "b2990c39-381a-478a-9bef-99ea6f6210c7",
+          "comment": "Verificar que o jogo Connect 4 está listado",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Connect 4']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Connect 4']",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "c1321e20-d111-4bf4-9c59-d29474d06be3",
+          "comment": "Verificar que o jogo Gomoku está listado",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Gomoku']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Gomoku']",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "6adae4cb-0e34-435b-a784-81b265a145b6",
+          "comment": "Verificar que o jogo Chess está listado",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Chess']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Chess']",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "1284c3f6-9574-4384-aedf-43d8891e9346",
+          "comment": "Verificar que o jogo Checkers está listado",
+          "command": "verifyElementPresent",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Checkers']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Checkers']",
+              "xpath:link"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "bb803c48-0bbc-40a5-8586-e93ebb8e7c29",
+          "comment": "Clicar no jogo Connect 4 da secção Games",
+          "command": "click",
+          "target": "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Connect 4']",
+          "targets": [
+            [
+              "xpath=//ul[caption[normalize-space()='Games']]//a[normalize-space()='Connect 4']",
+              "xpath:link"
+            ],
+            [
+              "linkText=Connect 4",
+              "linkText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "3b414df5-ec4e-44f4-82ec-eafa86045428",
+          "comment": "Esperar que a página do Connect 4 carregue",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8bc20152-4688-4cdb-bedf-50c54d4faf88",
+          "comment": "Verificar que o Connect 4 passou a estar destacado",
+          "command": "verifyElementPresent",
+          "target": "css=a.nav-link-active[href='/en/connect4']",
+          "targets": [
+            [
+              "css=a.nav-link-active[href='/en/connect4']",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "217568aa-f496-480a-bfa1-73ab4c42c0bb",
+          "comment": "Verificar que o título da página tem o nome do jogo",
+          "command": "assertTitle",
+          "target": "Connect 4 Online: Free Connect Four Game - papergames.io",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "0fe59908-e713-4bb7-9ee5-ba57a0ff08c9",
+      "name": "UserStoryTest16",
+      "commands": [
+        {
+          "id": "50d3d714-3df9-42aa-9ce6-85c02ae832be",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "424a5724-695e-4318-8323-d04f1c421818",
+          "comment": "Definir o tamanho da janela do browser",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ac2b0ef8-a8e9-45aa-a807-1f04ad2e7c6f",
+          "comment": "Aceitar o consentimento de cookies (se o aviso aparecer)",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "d4483bf2-1f25-40bf-8deb-6a20ca4071c8",
+          "comment": "Verificar que o menu lateral tem a opção My tournaments",
+          "command": "verifyText",
+          "target": "css=a[href='/en/t/my-tournaments']",
+          "targets": [
+            [
+              "css=a[href='/en/t/my-tournaments']",
+              "css:attributes"
+            ],
+            [
+              "linkText=My tournaments",
+              "linkText"
+            ]
+          ],
+          "value": "My tournaments"
+        },
+        {
+          "id": "e1360999-0936-4a1e-9ceb-44c2358126ea",
+          "comment": "Esperar que a página do jogo fique pronta",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "341cc2c1-3b90-4792-959f-26a5a50a2013",
+          "comment": "Escolher o modo Play with a friend (para criar uma sessão de convidado)",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "234255c5-562d-42b1-9898-a3382c106964",
+          "comment": "Escrever o nickname no campo Nickname",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input[type='text']",
+          "targets": [
+            [
+              "css=app-guest-registration-dialog input[type='text']",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@type='text']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": "TesteGoncalo"
+        },
+        {
+          "id": "d8f83de0-cb48-459e-88df-fd25b412ce3d",
+          "comment": "Confirmar o nickname com Continue",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog button[type='submit']",
+          "targets": [
+            [
+              "css=app-guest-registration-dialog button[type='submit']",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[contains(.,'Continue')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "69d3befb-79eb-4ae7-bb69-edba0038c152",
+          "comment": "Esperar que a sessão de convidado fique criada",
+          "command": "pause",
+          "target": "4000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2b81cc88-6ed7-480a-80b5-7f9335c8cacb",
+          "comment": "Voltar à página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "304d91a4-9f91-43ec-aac7-e5dce9283e22",
+          "comment": "Esperar que a página do jogo fique pronta",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19e26819-5ca4-44d8-8107-8823007165e6",
+          "comment": "Clicar em My tournaments no menu lateral",
+          "command": "click",
+          "target": "css=a[href='/en/t/my-tournaments']",
+          "targets": [
+            [
+              "css=a[href='/en/t/my-tournaments']",
+              "css:attributes"
+            ],
+            [
+              "linkText=My tournaments",
+              "linkText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "88d4967b-e189-4c09-ad53-11d61ae8a7d8",
+          "comment": "Esperar que a página My tournaments carregue",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d42f30e4-9725-42c3-88d2-fdf37a7eef6b",
+          "comment": "Verificar que abriu a página com o título My tournaments",
+          "command": "verifyText",
+          "target": "css=app-list-tournaments h1",
+          "targets": [
+            [
+              "css=app-list-tournaments h1",
+              "css:finder"
+            ]
+          ],
+          "value": "My tournaments"
+        },
+        {
+          "id": "cf80225d-667e-4a60-a027-b673b87d50bb",
+          "comment": "Verificar a mensagem de que ainda não há torneios",
+          "command": "verifyElementPresent",
+          "target": "xpath=//*[contains(text(), \"You don't have any tournaments yet\")]",
+          "targets": [
+            [
+              "xpath=//*[contains(text(), \"You don't have any tournaments yet\")]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "dbec8f5f-20cc-486f-9be0-31627604abf1",
+          "comment": "Verificar que existe o botão Create tournament",
+          "command": "verifyText",
+          "target": "css=app-list-tournaments a[href='/en/t/create-tournament']",
+          "targets": [
+            [
+              "css=app-list-tournaments a[href='/en/t/create-tournament']",
+              "css:finder"
+            ],
+            [
+              "linkText=Create tournament",
+              "linkText"
+            ]
+          ],
+          "value": "Create tournament"
+        }
+      ]
+    },
+    {
+      "id": "7d0d0a4d-6487-447a-ad88-003e34feeebc",
+      "name": "UserStoryTest4",
+      "commands": [
+        {
+          "id": "6b4f41be-9c40-42b6-9029-625ababc581b",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6b73cf8b-2a1e-4e82-9cd5-db31b5481760",
+          "comment": "Definir o tamanho da janela do browser",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "75dd85d6-7c68-4a75-9ea5-79abe8a4e272",
+          "comment": "Aceitar o consentimento de cookies (se o aviso aparecer)",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "491d466b-ef61-4e9f-9ae7-35f4f597818b",
+          "comment": "Verificar que existe o botão Play with a friend",
+          "command": "verifyElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "3877a827-8e3e-4a68-9298-c67af0ee74b9",
+          "comment": "Esperar que a página do jogo fique pronta",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0d50bb0c-0a08-46ed-a3f3-6a6f1c384aa9",
+          "comment": "Escolher o modo Play with a friend",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+              "xpath:innerText"
+            ],
+            [
+              "css=.w-100:nth-child(1) > .btn .flex-grow-1",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8b867e26-4c7d-47fb-89f1-18e795f9687e",
+          "comment": "Escrever o nickname no campo Nickname",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input[type='text']",
+          "targets": [
+            [
+              "css=app-guest-registration-dialog input[type='text']",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@type='text']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": "TesteGoncalo"
+        },
+        {
+          "id": "5f76c0b0-8a58-4e53-ba2a-250fe62085a6",
+          "comment": "Confirmar o nickname com Continue (é criada a sala)",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog button[type='submit']",
+          "targets": [
+            [
+              "css=app-guest-registration-dialog button[type='submit']",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[contains(.,'Continue')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8ee4f148-c582-4d73-8671-fd18e6e8833b",
+          "comment": "Esperar que a sala seja criada",
+          "command": "pause",
+          "target": "5000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3fe29b99-8c31-4b3e-9a9d-0029c87d3293",
+          "comment": "Verificar que é mostrado o link da sala",
+          "command": "verifyElementPresent",
+          "target": "css=app-invite-friend app-copy-text span",
+          "targets": [
+            [
+              "css=app-invite-friend app-copy-text span",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "4330b7f3-35a6-4641-b623-4f0cb43dd7b7",
+          "comment": "Guardar o link da sala (é este link que se envia ao amigo)",
+          "command": "storeText",
+          "target": "css=app-invite-friend app-copy-text span",
+          "targets": [
+            [
+              "css=app-invite-friend app-copy-text span",
+              "css:finder"
+            ]
+          ],
+          "value": "linkDaSala"
+        },
+        {
+          "id": "fb8a1db3-efe1-4092-aa75-904155b1984e",
+          "comment": "Mostrar o link da sala no registo da execução",
+          "command": "echo",
+          "target": "Link da sala: ${linkDaSala}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b4bed000-edfd-4e83-ab82-08e7e1cceb12",
+          "comment": "Verificar que é mostrado o código QR",
+          "command": "verifyElementPresent",
+          "target": "css=app-invite-friend qrcode canvas",
+          "targets": [
+            [
+              "css=app-invite-friend qrcode canvas",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "7cc8d1c1-524a-40d1-863a-1b12ef89f8ad",
+          "comment": "Verificar que existe o botão Leave room",
+          "command": "verifyElementPresent",
+          "target": "xpath=//button[normalize-space(.)='Leave room']",
+          "targets": [
+            [
+              "xpath=//button[normalize-space(.)='Leave room']",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "39c12057-472c-4d3b-9e33-477e4d447c7d",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "493bb8c9-1c0d-4608-8c3d-ebe3eabf15e2",
+        "922385b2-1678-4408-b83c-74f7745571e8",
+        "0fe59908-e713-4bb7-9ee5-ba57a0ff08c9",
+        "7d0d0a4d-6487-447a-ad88-003e34feeebc"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/en/battleship"
+  ],
+  "plugins": []
+}
