@@ -1,0 +1,190 @@
+{
+  "id": "ec72cff2-f867-4cd5-8669-e9efd0175824",
+  "version": "2.0",
+  "name": "TestSuite_129825",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "bb8f1715-aa17-48a2-814b-7fbfdb2df117",
+      "name": "UserStoryTest2",
+      "commands": [
+        {
+          "id": "e73e741a-db2b-4879-be1f-84e3421fee5e",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "788d16b6-9269-4c76-8537-3cbcaeb4a001",
+          "comment": "Janela larga, para o menu lateral ficar visível",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3c3caa5f-c503-43a4-8dae-31dce2e2bcc6",
+          "comment": "Aceitar os cookies, se a janela aparecer",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "d9315e41-3e86-433d-81ef-b6899f35bc22",
+          "comment": "Antes do nickname, o menu lateral mostra Login",
+          "command": "verifyElementPresent",
+          "target": "xpath=//app-sidenav//button[normalize-space(.)='Login']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6153855e-0f3d-4f52-8d9c-52c8260a6618",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ce59e19f-9c6a-4d1c-a407-410f2dad336f",
+          "comment": "Escolher um modo de jogo",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "75830887-ee9c-47ab-98ae-2949bb439596",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-guest-registration-dialog",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "24e9ffd8-fd02-43cb-ac4d-134778ead19b",
+          "comment": "CA2.1 – abre a janela Who are you?",
+          "command": "verifyText",
+          "target": "css=app-guest-registration-dialog h2",
+          "targets": [],
+          "value": "Who are you?"
+        },
+        {
+          "id": "8d6498bb-e35c-4763-9fa5-f3a0cbf28e9d",
+          "comment": "CA2.1 – com o campo Nickname",
+          "command": "verifyElementPresent",
+          "target": "css=app-guest-registration-dialog input[placeholder='Nickname']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9314e58-2bb9-43ab-8313-a8494918a358",
+          "comment": "CA2.1 – aviso do nickname respeitoso",
+          "command": "verifyElementPresent",
+          "target": "xpath=//app-guest-registration-dialog//*[contains(normalize-space(text()), 'Please choose a respectful username')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19d687c0-a895-4f0f-ab68-4222fd857ee1",
+          "comment": "CA2.2 – Continue inativo com o campo vazio",
+          "command": "verifyElementPresent",
+          "target": "css=app-guest-registration-dialog button[type='submit'][disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1fe9cbb6-612f-4234-9b97-a71e9e800faa",
+          "comment": "Escrever o nickname",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input[placeholder='Nickname']",
+          "targets": [],
+          "value": "Tester129825"
+        },
+        {
+          "id": "1f94ed74-3b78-4e6b-ba88-d79ef1a4a812",
+          "comment": "CA2.2 – Continue fica ativo",
+          "command": "verifyElementNotPresent",
+          "target": "css=app-guest-registration-dialog button[type='submit'][disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a5e842a1-71ec-4143-bdbb-da6a39063393",
+          "comment": "CA2.3 – Continue",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "55b02ffe-0771-41c8-9890-967fa4a91e5f",
+          "comment": "CA2.3 – a partida começa",
+          "command": "waitForElementVisible",
+          "target": "css=table.table-board",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "fa19a148-7302-41fe-b76a-f9452cc7049c",
+          "comment": "CA2.3 – nickname no topo do ecrã de jogo",
+          "command": "verifyElementPresent",
+          "target": "xpath=//span[contains(@class,'cursor-pointer') and normalize-space(text())='Tester129825']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "76245a18-4c9f-4526-b8cd-03aa95aacf73",
+          "comment": "CA2.4 – voltar à página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f3d1f409-7b32-481e-b6f9-0bdac17b699f",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-sidenav app-user-menu .name-credit .text-truncate",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "64e15de9-c0bd-4b24-a971-c31cd127c432",
+          "comment": "CA2.4 – menu lateral mostra o nickname",
+          "command": "verifyText",
+          "target": "css=app-sidenav app-user-menu .name-credit .text-truncate",
+          "targets": [],
+          "value": "Tester129825"
+        },
+        {
+          "id": "cbbea678-543a-4a0e-93df-de68b33b02b0",
+          "comment": "CA2.4 – já não mostra Login",
+          "command": "verifyElementNotPresent",
+          "target": "xpath=//app-sidenav//button[normalize-space(.)='Login']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "5f563412-ab21-41e2-bc11-c28564160600",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "bb8f1715-aa17-48a2-814b-7fbfdb2df117"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/en/battleship"
+  ],
+  "plugins": []
+}
