@@ -504,6 +504,176 @@
           "value": "Create tournament"
         }
       ]
+    },
+    {
+      "id": "7d0d0a4d-6487-447a-ad88-003e34feeebc",
+      "name": "UserStoryTest4",
+      "commands": [
+        {
+          "id": "6b4f41be-9c40-42b6-9029-625ababc581b",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6b73cf8b-2a1e-4e82-9cd5-db31b5481760",
+          "comment": "Definir o tamanho da janela do browser",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "75dd85d6-7c68-4a75-9ea5-79abe8a4e272",
+          "comment": "Aceitar o consentimento de cookies (se o aviso aparecer)",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "491d466b-ef61-4e9f-9ae7-35f4f597818b",
+          "comment": "Verificar que existe o botão Play with a friend",
+          "command": "verifyElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "3877a827-8e3e-4a68-9298-c67af0ee74b9",
+          "comment": "Esperar que a página do jogo fique pronta",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0d50bb0c-0a08-46ed-a3f3-6a6f1c384aa9",
+          "comment": "Escolher o modo Play with a friend",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.), 'Play with a friend')]",
+              "xpath:innerText"
+            ],
+            [
+              "css=.w-100:nth-child(1) > .btn .flex-grow-1",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8b867e26-4c7d-47fb-89f1-18e795f9687e",
+          "comment": "Escrever o nickname no campo Nickname",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input[type='text']",
+          "targets": [
+            [
+              "css=app-guest-registration-dialog input[type='text']",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@type='text']",
+              "xpath:attributes"
+            ]
+          ],
+          "value": "TesteGoncalo"
+        },
+        {
+          "id": "5f76c0b0-8a58-4e53-ba2a-250fe62085a6",
+          "comment": "Confirmar o nickname com Continue (é criada a sala)",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog button[type='submit']",
+          "targets": [
+            [
+              "css=app-guest-registration-dialog button[type='submit']",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[contains(.,'Continue')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8ee4f148-c582-4d73-8671-fd18e6e8833b",
+          "comment": "Esperar que a sala seja criada",
+          "command": "pause",
+          "target": "5000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3fe29b99-8c31-4b3e-9a9d-0029c87d3293",
+          "comment": "Verificar que é mostrado o link da sala",
+          "command": "verifyElementPresent",
+          "target": "css=app-invite-friend app-copy-text span",
+          "targets": [
+            [
+              "css=app-invite-friend app-copy-text span",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "4330b7f3-35a6-4641-b623-4f0cb43dd7b7",
+          "comment": "Guardar o link da sala (é este link que se envia ao amigo)",
+          "command": "storeText",
+          "target": "css=app-invite-friend app-copy-text span",
+          "targets": [
+            [
+              "css=app-invite-friend app-copy-text span",
+              "css:finder"
+            ]
+          ],
+          "value": "linkDaSala"
+        },
+        {
+          "id": "fb8a1db3-efe1-4092-aa75-904155b1984e",
+          "comment": "Mostrar o link da sala no registo da execução",
+          "command": "echo",
+          "target": "Link da sala: ${linkDaSala}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b4bed000-edfd-4e83-ab82-08e7e1cceb12",
+          "comment": "Verificar que é mostrado o código QR",
+          "command": "verifyElementPresent",
+          "target": "css=app-invite-friend qrcode canvas",
+          "targets": [
+            [
+              "css=app-invite-friend qrcode canvas",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "7cc8d1c1-524a-40d1-863a-1b12ef89f8ad",
+          "comment": "Verificar que existe o botão Leave room",
+          "command": "verifyElementPresent",
+          "target": "xpath=//button[normalize-space(.)='Leave room']",
+          "targets": [
+            [
+              "xpath=//button[normalize-space(.)='Leave room']",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        }
+      ]
     }
   ],
   "suites": [
@@ -516,7 +686,8 @@
       "tests": [
         "493bb8c9-1c0d-4608-8c3d-ebe3eabf15e2",
         "922385b2-1678-4408-b83c-74f7745571e8",
-        "0fe59908-e713-4bb7-9ee5-ba57a0ff08c9"
+        "0fe59908-e713-4bb7-9ee5-ba57a0ff08c9",
+        "7d0d0a4d-6487-447a-ad88-003e34feeebc"
       ]
     }
   ],
