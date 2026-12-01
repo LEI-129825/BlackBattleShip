@@ -18,7 +18,7 @@
         },
         {
           "id": "788d16b6-9269-4c76-8537-3cbcaeb4a001",
-          "comment": "Janela larga, para o menu lateral ficar visível",
+          "comment": "Fixar o tamanho da janela (menu lateral visível)",
           "command": "setWindowSize",
           "target": "1552x832",
           "targets": [],
@@ -42,7 +42,7 @@
         },
         {
           "id": "6153855e-0f3d-4f52-8d9c-52c8260a6618",
-          "comment": "",
+          "comment": "Esperar 2 s que os botões dos modos de jogo fiquem prontos",
           "command": "pause",
           "target": "2000",
           "targets": [],
@@ -58,7 +58,7 @@
         },
         {
           "id": "75830887-ee9c-47ab-98ae-2949bb439596",
-          "comment": "",
+          "comment": "Esperar que a janela Who are you? abra",
           "command": "waitForElementVisible",
           "target": "css=app-guest-registration-dialog",
           "targets": [],
@@ -146,7 +146,7 @@
         },
         {
           "id": "f3d1f409-7b32-481e-b6f9-0bdac17b699f",
-          "comment": "",
+          "comment": "Esperar que o menu lateral mostre o perfil",
           "command": "waitForElementVisible",
           "target": "css=app-sidenav app-user-menu .name-credit .text-truncate",
           "targets": [],
@@ -184,7 +184,7 @@
         },
         {
           "id": "6c68f2a4-8132-44d4-b298-539a4666889e",
-          "comment": "",
+          "comment": "Fixar o tamanho da janela",
           "command": "setWindowSize",
           "target": "1552x832",
           "targets": [],
@@ -200,7 +200,7 @@
         },
         {
           "id": "2b2cafe1-273f-4e36-a518-6f3713c98abe",
-          "comment": "",
+          "comment": "Esperar que a contagem decrescente apareça",
           "command": "waitForElementVisible",
           "target": "css=div.area-buttons countdown.count-down",
           "targets": [],
@@ -224,7 +224,7 @@
         },
         {
           "id": "15a56bf3-fdd6-417f-97f0-d71ec8e8309a",
-          "comment": "",
+          "comment": "CA13.2 – confirmar o formato hh:mm:ss",
           "command": "assert",
           "target": "formatoOk",
           "targets": [],
@@ -232,7 +232,7 @@
         },
         {
           "id": "809f452b-6233-4e3f-9790-a9ff15f3ab8d",
-          "comment": "",
+          "comment": "CA13.2 – guardar os segundos que faltam",
           "command": "executeScript",
           "target": "var t=document.querySelector('div.area-buttons countdown.count-down').textContent.replace(/\\s/g,'').split(':');return t[0]*3600+t[1]*60+(+t[2])",
           "targets": [],
@@ -240,7 +240,7 @@
         },
         {
           "id": "bd937fca-2603-4ffe-8836-2dad1820aed0",
-          "comment": "",
+          "comment": "CA13.2 – esperar 3 s para a contagem descer",
           "command": "pause",
           "target": "3000",
           "targets": [],
@@ -256,7 +256,7 @@
         },
         {
           "id": "1af991f2-a488-4163-af63-f0bcec9b3280",
-          "comment": "",
+          "comment": "CA13.2 – confirmar que a contagem diminuiu",
           "command": "assert",
           "target": "diminuiu",
           "targets": [],
@@ -264,7 +264,7 @@
         },
         {
           "id": "2cf35557-3427-4100-b9c1-6e38036ab339",
-          "comment": "",
+          "comment": "Esperar que as linhas da classificação carreguem",
           "command": "waitForElementPresent",
           "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(1)",
           "targets": [],
@@ -312,7 +312,7 @@
         },
         {
           "id": "b1f14787-7551-4d16-a100-398ff86cb65b",
-          "comment": "",
+          "comment": "CA13.4 – confirmar a ordem das pontuações",
           "command": "assert",
           "target": "ordenado",
           "targets": [],
@@ -328,7 +328,7 @@
         },
         {
           "id": "61690c59-7153-47cc-948c-d67b9214ba0a",
-          "comment": "",
+          "comment": "CA13.5 – esperar que a página do torneio abra",
           "command": "pause",
           "target": "3000",
           "targets": [],
@@ -344,7 +344,7 @@
         },
         {
           "id": "5b4abc3d-f520-447e-9a72-9debd023f82a",
-          "comment": "",
+          "comment": "CA13.5 – confirmar o endereço do torneio",
           "command": "assert",
           "target": "paginaTorneio",
           "targets": [],
@@ -366,7 +366,7 @@
         },
         {
           "id": "05122475-d90f-4bc4-a11e-b9d740faaea8",
-          "comment": "",
+          "comment": "Fixar o tamanho da janela",
           "command": "setWindowSize",
           "target": "1552x832",
           "targets": [],
@@ -382,7 +382,7 @@
         },
         {
           "id": "f3bd2801-bed9-41b9-89bc-7cef54de34e6",
-          "comment": "",
+          "comment": "Esperar que o botão Create tournament apareça",
           "command": "waitForElementVisible",
           "target": "css=div.area-buttons a[href*='create-tournament']",
           "targets": [],
@@ -406,7 +406,7 @@
         },
         {
           "id": "63a4b502-a35f-41d5-9111-c5d13c2ab3b4",
-          "comment": "",
+          "comment": "Esperar que o formulário de criação abra",
           "command": "waitForElementVisible",
           "target": "id=tf-name",
           "targets": [],
@@ -494,7 +494,7 @@
         },
         {
           "id": "6663cd62-6525-43d1-9d03-54e594d1ea71",
-          "comment": "",
+          "comment": "CA15.5 – o rádio Bracket fica marcado",
           "command": "verifyChecked",
           "target": "xpath=//app-choice-group[@arialabel='Tournament type']//label[.//span[normalize-space(.)='Bracket']]//input",
           "targets": [],
@@ -524,7 +524,7 @@
         },
         {
           "id": "588fb1cc-204b-451b-ba32-d94ac006c1a9",
-          "comment": "",
+          "comment": "Fixar o tamanho da janela (as duas grelhas lado a lado)",
           "command": "setWindowSize",
           "target": "1552x832",
           "targets": [],
@@ -540,7 +540,7 @@
         },
         {
           "id": "2272d5a0-4267-429b-ba9b-8e0931bba5b0",
-          "comment": "",
+          "comment": "Esperar 2 s que os botões dos modos de jogo fiquem prontos",
           "command": "pause",
           "target": "2000",
           "targets": [],
@@ -556,7 +556,7 @@
         },
         {
           "id": "e8c3ee7f-a9b6-487b-b6bb-cf78fcf23253",
-          "comment": "",
+          "comment": "Esperar que a janela Who are you? abra",
           "command": "waitForElementVisible",
           "target": "css=app-guest-registration-dialog input[placeholder='Nickname']",
           "targets": [],
@@ -564,7 +564,7 @@
         },
         {
           "id": "2c464e52-4fa7-4793-a04a-c575e0f553f2",
-          "comment": "",
+          "comment": "Escrever o nickname",
           "command": "type",
           "target": "css=app-guest-registration-dialog input[placeholder='Nickname']",
           "targets": [],
@@ -572,7 +572,7 @@
         },
         {
           "id": "16ccc67e-9fe4-4bdf-aca3-010a6e021b68",
-          "comment": "",
+          "comment": "Confirmar com Continue",
           "command": "click",
           "target": "css=app-guest-registration-dialog button[type='submit']",
           "targets": [],
@@ -588,7 +588,7 @@
         },
         {
           "id": "6833ca61-8efa-43c6-9190-93ddaab950b2",
-          "comment": "",
+          "comment": "Esperar 1,5 s que a animação dos navios acabe",
           "command": "pause",
           "target": "1500",
           "targets": [],
@@ -596,7 +596,7 @@
         },
         {
           "id": "7d75c47b-d154-458d-85ad-08ace24b2fd1",
-          "comment": "",
+          "comment": "CA7.1 – a minha grelha (Your boats) está visível",
           "command": "verifyText",
           "target": "css=#battleships .current-player .header",
           "targets": [],
@@ -604,7 +604,7 @@
         },
         {
           "id": "cae56aee-00e8-4343-815d-172f994ff5bd",
-          "comment": "",
+          "comment": "CA7.1 – contar as casas com navio",
           "command": "executeScript",
           "target": "return document.querySelectorAll('#battleships .current-player table.table-board td .ship-cell').length",
           "targets": [],
@@ -628,7 +628,7 @@
         },
         {
           "id": "b07c39c3-f027-484f-afeb-3817e958b7b7",
-          "comment": "",
+          "comment": "CA7.2 – confirmar que a frota é válida",
           "command": "assert",
           "target": "frotaValida",
           "targets": [],
@@ -644,7 +644,7 @@
         },
         {
           "id": "5e84b085-dd1f-4f6e-b018-35e808856a94",
-          "comment": "",
+          "comment": "Mostrar no registo a disposição da 1.ª partida",
           "command": "echo",
           "target": "Partida 1: ${disposicao1}",
           "targets": [],
@@ -660,7 +660,7 @@
         },
         {
           "id": "0e9e74a4-c9e3-4be8-93ba-01e360ae5604",
-          "comment": "",
+          "comment": "Esperar 2 s que os botões dos modos de jogo fiquem prontos",
           "command": "pause",
           "target": "2000",
           "targets": [],
@@ -676,7 +676,7 @@
         },
         {
           "id": "c56d0b07-9b91-40d9-aff9-1c8184765823",
-          "comment": "",
+          "comment": "CA7.3 – esperar que os navios da 2.ª partida apareçam",
           "command": "waitForElementPresent",
           "target": "css=#battleships .current-player table.table-board td .ship-cell",
           "targets": [],
@@ -684,7 +684,7 @@
         },
         {
           "id": "991e4d7d-1b7b-415e-bdc6-8f4b140a454a",
-          "comment": "",
+          "comment": "Esperar 1,5 s que a animação dos navios acabe",
           "command": "pause",
           "target": "1500",
           "targets": [],
@@ -692,7 +692,7 @@
         },
         {
           "id": "15ba80b5-f51c-468d-9b42-0cc8d33f0eab",
-          "comment": "",
+          "comment": "CA7.3 – guardar a disposição da 2.ª partida",
           "command": "executeScript",
           "target": "return [...document.querySelectorAll('#battleships .current-player table.table-board td')].filter(td=>td.querySelector('.ship-cell')).map(td=>td.className.split(' ')[0]).sort().join(',')",
           "targets": [],
@@ -700,7 +700,7 @@
         },
         {
           "id": "43f67e4a-015b-4578-89d1-136fadf2b5eb",
-          "comment": "",
+          "comment": "Mostrar no registo a disposição da 2.ª partida",
           "command": "echo",
           "target": "Partida 2: ${disposicao2}",
           "targets": [],
@@ -716,7 +716,7 @@
         },
         {
           "id": "bde3efa4-9d06-415d-a697-bd204a37fe4a",
-          "comment": "",
+          "comment": "CA7.3 – confirmar que a disposição mudou",
           "command": "assert",
           "target": "disposicaoMudou",
           "targets": [],
