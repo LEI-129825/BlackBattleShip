@@ -51,9 +51,9 @@ Linhas de código contadas sem linhas em branco, comentários, Javadoc, `package
 
 | | Selenium | Selenide | Diferença |
 |---|:-:|:-:|:-:|
-| Page Objects | 506 (1118) | 264 (649) | **−48 %** |
+| Page Objects | 506 (1118) | 278 (683) | **−45 %** |
 | Testes (inclui `BaseTest`) | 282 (536) | 257 (533) | −9 % |
-| **Total** | **788 (1654)** | **521 (1182)** | **−34 %** |
+| **Total** | **788 (1654)** | **535 (1216)** | **−32 %** |
 
 Por user story, nos testes: US2 59 → 42, US7 83 → 70, US13 78 → 69, US15 62 → 50.
 
@@ -270,7 +270,7 @@ webdriver().shouldHave(urlContaining("/en/r/"));
 
 **Vantagens do Selenide observadas nesta suite**
 
-- **Menos código e menos repetição:** −34 % de linhas de código no total e −48 % nos Page
+- **Menos código e menos repetição:** −32 % de linhas de código no total e −45 % nos Page
   Objects. O código que gere o driver, as esperas e as exceções desaparece.
 - **Esperas implícitas em todas as ações e asserções:** acabaram os `WebDriverWait`, os
   `catch (TimeoutException)` e o ciclo manual da animação dos navios. O teste fica mais estável e,
@@ -294,6 +294,10 @@ webdriver().shouldHave(urlContaining("/en/r/"));
 - **Estado global:** o Selenide guarda o driver numa variável por thread (`Configuration`,
   `WebDriverRunner`). É mais simples para uma suite como esta, mas menos explícito do que passar
   o `WebDriver` ao construtor do Page Object, como na Parte 1.
+- **O Selenide não resolve a instabilidade do próprio site:** às vezes o papergames.io aceita
+  o clique em *Play vs robot* mas não abre a partida, ou abre a sala e fica preso a carregar. As
+  esperas automáticas não chegam para isso, por isso o `HomePage` volta a pedir a partida (até 3
+  tentativas) quando o ecrã de jogo não aparece. Na Parte 1 o problema é o mesmo.
 - **A Page Factory não aceita localizadores com parâmetros:** a opção de um modo de torneio
   (`modeRadio("Bracket")`) depende de texto e continua a ser procurada com `$x(...)`.
 

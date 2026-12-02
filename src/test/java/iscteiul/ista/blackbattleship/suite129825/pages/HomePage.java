@@ -201,9 +201,7 @@ public class HomePage {
         clickPlayVsRobot();
         typeNickname(nickname);
         clickContinue();
-        GamePage game = page(GamePage.class);
-        game.waitForGameScreen();
-        return game;
+        return waitForGameToStart(nickname);
     }
 
     /**
@@ -215,18 +213,8 @@ public class HomePage {
      */
     @Step("Começar uma partida contra o robot")
     public GamePage startRobotGame(String nickname) {
-        playVsRobotButton.click();
-        pause();
-        try {
-            nicknameInput.shouldBe(visible, Duration.ofSeconds(5)).setValue(nickname);
-            pause();
-            continueButton.click();
-        } catch (UIAssertionError e) {
-            // O nickname já foi escolhido antes; a partida começa diretamente.
-        }
-        GamePage game = page(GamePage.class);
-        game.waitForGameScreen();
-        return game;
+        requestRobotGame(nickname);
+        return waitForGameToStart(nickname);
     }
 
     /**
@@ -370,6 +358,52 @@ public class HomePage {
     // =====================================================================
     // Auxiliares
     // =====================================================================
+
+    /**
+     * Clica em "Play vs robot" e, se a janela "Who are you?" abrir, escreve o nickname e confirma.
+     *
+     * @param nickname o nickname a usar, se for pedido
+     */
+    private void requestRobotGame(String nickname) {
+        playVsRobotButton.shouldBe(visible).click();
+        pause();
+        try {
+            nicknameInput.shouldBe(visible, Duration.ofSeconds(5)).setValue(nickname);
+            pause();
+            continueButton.click();
+        } catch (UIAssertionError e) {
+            // O nickname já foi escolhido antes; a partida começa diretamente.
+        }
+    }
+
+    /**
+     * Espera que a partida contra o robot comece: o endereço passa a {@code /en/r/<código>} e
+     * aparecem as grelhas.
+     * <p>
+     * Por vezes o site aceita o clique mas não chega a abrir a partida (a página fica parada, com
+     * os botões dos modos de jogo a carregar), ou abre a sala mas fica preso no ícone de
+     * carregamento. Nesses casos volta a abrir a página do jogo e pede outra vez a partida, até
+     * 3 tentativas.
+     * </p>
+     *
+     * @param nickname o nickname a usar, se for pedido de novo
+     * @return o ecrã de jogo
+     */
+    private GamePage waitForGameToStart(String nickname) {
+        GamePage game = page(GamePage.class);
+        for (int attempt = 1; ; attempt++) {
+            try {
+                game.waitForGameScreen();
+                return game;
+            } catch (UIAssertionError e) {
+                if (attempt == 3) {
+                    throw e;
+                }
+                Selenide.open(URL);
+                requestRobotGame(nickname);
+            }
+        }
+    }
 
     /** Pausa curta entre ações. */
     private static void pause() {
