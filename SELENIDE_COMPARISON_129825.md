@@ -13,7 +13,7 @@ a ferramenta.
 | Page Objects | `src/main/java/.../UserStory{2,7,13,15}.java` (um por user story) | `src/test/java/.../suite129825/pages/` – `HomePage`, `GamePage`, `TournamentCreationPage` (um por página) |
 | Testes | `src/test/java/.../UserStory{2,7,13,15}Test.java` | `src/test/java/.../suite129825/tests/UserStory{2,7,13,15}SelenideTest.java` + `BaseTest` |
 | Localização dos elementos | constantes `By` + `driver.findElement` | Page Factory: campos `@FindBy` do tipo `SelenideElement` / `ElementsCollection` |
-| Relatório | só Surefire | Allure, com passos (`@Step`) e capturas de ecrã: `reports/suite129825_allure-report_2026-12-01_09-35-04/` |
+| Relatório | só Surefire | Allure, com passos (`@Step`) e capturas de ecrã: `reports/suite129825_allure-report_2026-12-02_09-10-09/` |
 
 ---
 
