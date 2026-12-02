@@ -1,0 +1,747 @@
+{
+  "id": "ec72cff2-f867-4cd5-8669-e9efd0175824",
+  "version": "2.0",
+  "name": "TestSuite_129825",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "bb8f1715-aa17-48a2-814b-7fbfdb2df117",
+      "name": "UserStoryTest2",
+      "commands": [
+        {
+          "id": "e73e741a-db2b-4879-be1f-84e3421fee5e",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "788d16b6-9269-4c76-8537-3cbcaeb4a001",
+          "comment": "Fixar o tamanho da janela (menu lateral visível)",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3c3caa5f-c503-43a4-8dae-31dce2e2bcc6",
+          "comment": "Aceitar os cookies, se a janela aparecer",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "d9315e41-3e86-433d-81ef-b6899f35bc22",
+          "comment": "Antes do nickname, o menu lateral mostra Login",
+          "command": "verifyElementPresent",
+          "target": "xpath=//app-sidenav//button[normalize-space(.)='Login']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6153855e-0f3d-4f52-8d9c-52c8260a6618",
+          "comment": "Esperar 2 s que os botões dos modos de jogo fiquem prontos",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ce59e19f-9c6a-4d1c-a407-410f2dad336f",
+          "comment": "Escolher um modo de jogo",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "75830887-ee9c-47ab-98ae-2949bb439596",
+          "comment": "Esperar que a janela Who are you? abra",
+          "command": "waitForElementVisible",
+          "target": "css=app-guest-registration-dialog",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "24e9ffd8-fd02-43cb-ac4d-134778ead19b",
+          "comment": "CA2.1 – abre a janela Who are you?",
+          "command": "verifyText",
+          "target": "css=app-guest-registration-dialog h2",
+          "targets": [],
+          "value": "Who are you?"
+        },
+        {
+          "id": "8d6498bb-e35c-4763-9fa5-f3a0cbf28e9d",
+          "comment": "CA2.1 – com o campo Nickname",
+          "command": "verifyElementPresent",
+          "target": "css=app-guest-registration-dialog input[placeholder='Nickname']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9314e58-2bb9-43ab-8313-a8494918a358",
+          "comment": "CA2.1 – aviso do nickname respeitoso",
+          "command": "verifyElementPresent",
+          "target": "xpath=//app-guest-registration-dialog//*[contains(normalize-space(text()), 'Please choose a respectful username')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19d687c0-a895-4f0f-ab68-4222fd857ee1",
+          "comment": "CA2.2 – Continue inativo com o campo vazio",
+          "command": "verifyElementPresent",
+          "target": "css=app-guest-registration-dialog button[type='submit'][disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1fe9cbb6-612f-4234-9b97-a71e9e800faa",
+          "comment": "Escrever o nickname",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input[placeholder='Nickname']",
+          "targets": [],
+          "value": "Tester129825"
+        },
+        {
+          "id": "1f94ed74-3b78-4e6b-ba88-d79ef1a4a812",
+          "comment": "CA2.2 – Continue fica ativo",
+          "command": "verifyElementNotPresent",
+          "target": "css=app-guest-registration-dialog button[type='submit'][disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a5e842a1-71ec-4143-bdbb-da6a39063393",
+          "comment": "CA2.3 – Continue",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "55b02ffe-0771-41c8-9890-967fa4a91e5f",
+          "comment": "CA2.3 – a partida começa",
+          "command": "waitForElementVisible",
+          "target": "css=table.table-board",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "fa19a148-7302-41fe-b76a-f9452cc7049c",
+          "comment": "CA2.3 – nickname no topo do ecrã de jogo",
+          "command": "verifyElementPresent",
+          "target": "xpath=//span[contains(@class,'cursor-pointer') and normalize-space(text())='Tester129825']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "76245a18-4c9f-4526-b8cd-03aa95aacf73",
+          "comment": "CA2.4 – voltar à página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f3d1f409-7b32-481e-b6f9-0bdac17b699f",
+          "comment": "Esperar que o menu lateral mostre o perfil",
+          "command": "waitForElementVisible",
+          "target": "css=app-sidenav app-user-menu .name-credit .text-truncate",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "64e15de9-c0bd-4b24-a971-c31cd127c432",
+          "comment": "CA2.4 – menu lateral mostra o nickname",
+          "command": "verifyText",
+          "target": "css=app-sidenav app-user-menu .name-credit .text-truncate",
+          "targets": [],
+          "value": "Tester129825"
+        },
+        {
+          "id": "cbbea678-543a-4a0e-93df-de68b33b02b0",
+          "comment": "CA2.4 – já não mostra Login",
+          "command": "verifyElementNotPresent",
+          "target": "xpath=//app-sidenav//button[normalize-space(.)='Login']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "9c8b84c2-071c-426c-b3fb-c19484761fa1",
+      "name": "UserStoryTest13",
+      "commands": [
+        {
+          "id": "44ea3315-4ec5-4fc2-b868-4f9306da1b3d",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6c68f2a4-8132-44d4-b298-539a4666889e",
+          "comment": "Fixar o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "80487c64-ebb6-4869-8aa6-b555066b48c8",
+          "comment": "Aceitar os cookies, se a janela aparecer",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "2b2cafe1-273f-4e36-a518-6f3713c98abe",
+          "comment": "Esperar que a contagem decrescente apareça",
+          "command": "waitForElementVisible",
+          "target": "css=div.area-buttons countdown.count-down",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "3e8de392-aef1-446c-83d9-d619f0c991a7",
+          "comment": "CA13.1 – texto Daily leaderboard, ends in",
+          "command": "verifyText",
+          "target": "xpath=//div[contains(@class,'area-buttons')]//span[contains(normalize-space(.), 'Daily leaderboard')]",
+          "targets": [],
+          "value": "Daily leaderboard, ends in"
+        },
+        {
+          "id": "41d77c33-f04e-42d6-b356-029ace9e0378",
+          "comment": "CA13.2 – formato hh:mm:ss",
+          "command": "executeScript",
+          "target": "return /^\\d{2}:\\d{2}:\\d{2}$/.test(document.querySelector('div.area-buttons countdown.count-down').textContent.replace(/\\s/g,''))",
+          "targets": [],
+          "value": "formatoOk"
+        },
+        {
+          "id": "15a56bf3-fdd6-417f-97f0-d71ec8e8309a",
+          "comment": "CA13.2 – confirmar o formato hh:mm:ss",
+          "command": "assert",
+          "target": "formatoOk",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "809f452b-6233-4e3f-9790-a9ff15f3ab8d",
+          "comment": "CA13.2 – guardar os segundos que faltam",
+          "command": "executeScript",
+          "target": "var t=document.querySelector('div.area-buttons countdown.count-down').textContent.replace(/\\s/g,'').split(':');return t[0]*3600+t[1]*60+(+t[2])",
+          "targets": [],
+          "value": "segundos1"
+        },
+        {
+          "id": "bd937fca-2603-4ffe-8836-2dad1820aed0",
+          "comment": "CA13.2 – esperar 3 s para a contagem descer",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e5880abc-ffbf-4595-880d-72914c2fd97b",
+          "comment": "CA13.2 – a contagem diminui",
+          "command": "executeScript",
+          "target": "var t=document.querySelector('div.area-buttons countdown.count-down').textContent.replace(/\\s/g,'').split(':');return t[0]*3600+t[1]*60+(+t[2]) < ${segundos1}",
+          "targets": [],
+          "value": "diminuiu"
+        },
+        {
+          "id": "1af991f2-a488-4163-af63-f0bcec9b3280",
+          "comment": "CA13.2 – confirmar que a contagem diminuiu",
+          "command": "assert",
+          "target": "diminuiu",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "2cf35557-3427-4100-b9c1-6e38036ab339",
+          "comment": "Esperar que as linhas da classificação carreguem",
+          "command": "waitForElementPresent",
+          "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(1)",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "75c3b913-fd97-4575-b7d6-70290baae69f",
+          "comment": "CA13.3/CA13.4 – a primeira linha é a posição 1",
+          "command": "verifyText",
+          "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(1) > td:nth-child(1)",
+          "targets": [],
+          "value": "1."
+        },
+        {
+          "id": "03cfa6b9-1eb5-4eaa-81fb-c224fb454dd6",
+          "comment": "CA13.3 – nome do jogador",
+          "command": "verifyElementPresent",
+          "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(1) .player-name",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ff893842-01bc-46cd-ab2b-0c4ee296a06e",
+          "comment": "CA13.3 – pontuação",
+          "command": "verifyElementPresent",
+          "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(1) > td.text-end",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "df8d11d8-0fba-47fd-bcb7-76024df361a4",
+          "comment": "CA13.4 – posições consecutivas",
+          "command": "verifyText",
+          "target": "css=div.area-buttons app-tournament-leaderboard tr.item:nth-of-type(2) > td:nth-child(1)",
+          "targets": [],
+          "value": "2."
+        },
+        {
+          "id": "1305d86d-e9b5-4464-9d64-563627f806ef",
+          "comment": "CA13.4 – pontuações não aumentam",
+          "command": "executeScript",
+          "target": "var s=[...document.querySelectorAll('div.area-buttons app-tournament-leaderboard tr.item td.text-end')].map(x=>+x.textContent.trim());return s.every((v,i)=>i==0||v<=s[i-1])",
+          "targets": [],
+          "value": "ordenado"
+        },
+        {
+          "id": "b1f14787-7551-4d16-a100-398ff86cb65b",
+          "comment": "CA13.4 – confirmar a ordem das pontuações",
+          "command": "assert",
+          "target": "ordenado",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "a503bc7a-f7a5-4f2e-b3dd-6b9844b1b4ed",
+          "comment": "CA13.5 – See all",
+          "command": "click",
+          "target": "xpath=//div[contains(@class,'area-buttons')]//a[normalize-space(.)='See all']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "61690c59-7153-47cc-948c-d67b9214ba0a",
+          "comment": "CA13.5 – esperar que a página do torneio abra",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b0265bb3-5f63-4d33-85bb-e7436ecb99d7",
+          "comment": "CA13.5 – abre /en/t/<código>",
+          "command": "executeScript",
+          "target": "return /\\/en\\/t\\/[A-Za-z0-9_-]+$/.test(location.pathname)",
+          "targets": [],
+          "value": "paginaTorneio"
+        },
+        {
+          "id": "5b4abc3d-f520-447e-9a72-9debd023f82a",
+          "comment": "CA13.5 – confirmar o endereço do torneio",
+          "command": "assert",
+          "target": "paginaTorneio",
+          "targets": [],
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "id": "9ef41204-2d81-47f4-be02-dca08e507e2a",
+      "name": "UserStoryTest15",
+      "commands": [
+        {
+          "id": "9af6d44e-9e39-431d-b97f-4ad31d8ecfa5",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "05122475-d90f-4bc4-a11e-b9d740faaea8",
+          "comment": "Fixar o tamanho da janela",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eca9a3fa-455f-4c90-8f38-b4ccb9f3053e",
+          "comment": "Aceitar os cookies, se a janela aparecer",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "f3bd2801-bed9-41b9-89bc-7cef54de34e6",
+          "comment": "Esperar que o botão Create tournament apareça",
+          "command": "waitForElementVisible",
+          "target": "css=div.area-buttons a[href*='create-tournament']",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "ca5557dc-10f4-47fe-95f5-5c3b715cc496",
+          "comment": "CA15.1 – existe o botão Create tournament",
+          "command": "verifyText",
+          "target": "css=div.area-buttons a[href*='create-tournament']",
+          "targets": [],
+          "value": "Create tournament"
+        },
+        {
+          "id": "7bc37911-d462-476a-ae09-11a5ef1fa87e",
+          "comment": "CA15.2 – Create tournament",
+          "command": "click",
+          "target": "css=div.area-buttons a[href*='create-tournament']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "63a4b502-a35f-41d5-9111-c5d13c2ab3b4",
+          "comment": "Esperar que o formulário de criação abra",
+          "command": "waitForElementVisible",
+          "target": "id=tf-name",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "49d237e4-8f96-4b42-ad80-fafe75d83e2e",
+          "comment": "CA15.2 – abre a página Tournament creation",
+          "command": "verifyText",
+          "target": "css=h1",
+          "targets": [],
+          "value": "Tournament creation"
+        },
+        {
+          "id": "57edc68c-211f-4faa-8fbb-3c7a876afb4f",
+          "comment": "CA15.2 – Battleship selecionado",
+          "command": "verifyText",
+          "target": "css=app-choice-group[formcontrolname='type'] label.choice--selected .choice__label",
+          "targets": [],
+          "value": "Battleship"
+        },
+        {
+          "id": "a7501d68-7e55-4e78-877e-e5577c313175",
+          "comment": "CA15.3 – nome vazio",
+          "command": "verifyValue",
+          "target": "id=tf-name",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a1fa5eff-bd16-41c4-bcf8-635d0aceee48",
+          "comment": "CA15.3 – Create and share desativado",
+          "command": "verifyElementPresent",
+          "target": "css=button.tf__cta-btn[disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ff06f4d8-6915-40e9-8132-7c9d54de565f",
+          "comment": "CA15.3 – indicação para dar um nome",
+          "command": "verifyText",
+          "target": "css=.tf__cta-note",
+          "targets": [],
+          "value": "Add a name — it's what your friends will see."
+        },
+        {
+          "id": "355de029-37f7-4e90-bfa6-cfdcbb5380d7",
+          "comment": "CA15.4 – escrever um nome",
+          "command": "type",
+          "target": "id=tf-name",
+          "targets": [],
+          "value": "Torneio QA 129825"
+        },
+        {
+          "id": "d87243ca-0db8-486c-8e02-f3595cf74a87",
+          "comment": "CA15.4 – Create and share fica ativo (não é clicado)",
+          "command": "verifyElementNotPresent",
+          "target": "css=button.tf__cta-btn[disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69b297d9-9591-4d4e-a1fc-3d0ae7ec7fa0",
+          "comment": "CA15.5 – modo inicial Leaderboard",
+          "command": "verifyText",
+          "target": "css=app-choice-group[arialabel='Tournament type'] label.choice--selected .choice__label",
+          "targets": [],
+          "value": "Leaderboard"
+        },
+        {
+          "id": "31c20675-687a-487d-8ff5-e9b95aed8ed7",
+          "comment": "CA15.5 – escolher Bracket",
+          "command": "click",
+          "target": "xpath=//app-choice-group[@arialabel='Tournament type']//label[.//span[normalize-space(.)='Bracket']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d54dbafd-4b73-448a-8d6c-58cee21e5233",
+          "comment": "CA15.5 – Bracket fica selecionado",
+          "command": "verifyText",
+          "target": "css=app-choice-group[arialabel='Tournament type'] label.choice--selected .choice__label",
+          "targets": [],
+          "value": "Bracket"
+        },
+        {
+          "id": "6663cd62-6525-43d1-9d03-54e594d1ea71",
+          "comment": "CA15.5 – o rádio Bracket fica marcado",
+          "command": "verifyChecked",
+          "target": "xpath=//app-choice-group[@arialabel='Tournament type']//label[.//span[normalize-space(.)='Bracket']]//input",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "56956df0-dc5e-4937-8003-b669950c7aea",
+          "comment": "CA15.5 – Leaderboard deixa de estar selecionado",
+          "command": "verifyNotChecked",
+          "target": "xpath=//app-choice-group[@arialabel='Tournament type']//label[.//span[normalize-space(.)='Leaderboard']]//input",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "4c2eabf8-c4b7-40c4-84d6-4a139aa4a8da",
+      "name": "UserStoryTest7",
+      "commands": [
+        {
+          "id": "d7845af1-59cb-46b5-a891-8c4716efa2b8",
+          "comment": "Abrir a página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "588fb1cc-204b-451b-ba32-d94ac006c1a9",
+          "comment": "Fixar o tamanho da janela (as duas grelhas lado a lado)",
+          "command": "setWindowSize",
+          "target": "1552x832",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c70bf78d-b13f-4684-bbe3-d9dbfb83dcb1",
+          "comment": "Aceitar os cookies, se a janela aparecer",
+          "command": "executeAsyncScript",
+          "target": "return new Promise(function (resolve) { var t = 0; (function p() { var b = document.querySelector('.fc-cta-consent'); if (b) { b.click(); resolve(true); } else if ((t += 250) >= 5000) { resolve(false); } else { setTimeout(p, 250); } })(); })",
+          "targets": [],
+          "value": "cookiesAceites"
+        },
+        {
+          "id": "2272d5a0-4267-429b-ba9b-8e0931bba5b0",
+          "comment": "Esperar 2 s que os botões dos modos de jogo fiquem prontos",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "25f4eb1a-afed-455d-97b3-20244911ac6d",
+          "comment": "Começar uma partida contra o robot",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e8c3ee7f-a9b6-487b-b6bb-cf78fcf23253",
+          "comment": "Esperar que a janela Who are you? abra",
+          "command": "waitForElementVisible",
+          "target": "css=app-guest-registration-dialog input[placeholder='Nickname']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2c464e52-4fa7-4793-a04a-c575e0f553f2",
+          "comment": "Escrever o nickname",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input[placeholder='Nickname']",
+          "targets": [],
+          "value": "Tester129825"
+        },
+        {
+          "id": "16ccc67e-9fe4-4bdf-aca3-010a6e021b68",
+          "comment": "Confirmar com Continue",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "74a70941-34b5-4b8e-a298-1124ff8c535c",
+          "comment": "CA7.1 – os navios aparecem sem nenhuma ação minha",
+          "command": "waitForElementPresent",
+          "target": "css=#battleships .current-player table.table-board td .ship-cell",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "6833ca61-8efa-43c6-9190-93ddaab950b2",
+          "comment": "Esperar 1,5 s que a animação dos navios acabe",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7d75c47b-d154-458d-85ad-08ace24b2fd1",
+          "comment": "CA7.1 – a minha grelha (Your boats) está visível",
+          "command": "verifyText",
+          "target": "css=#battleships .current-player .header",
+          "targets": [],
+          "value": "Your boats"
+        },
+        {
+          "id": "cae56aee-00e8-4343-815d-172f994ff5bd",
+          "comment": "CA7.1 – contar as casas com navio",
+          "command": "executeScript",
+          "target": "return document.querySelectorAll('#battleships .current-player table.table-board td .ship-cell').length",
+          "targets": [],
+          "value": "casasComNavio"
+        },
+        {
+          "id": "1032ccdf-066c-49e2-b5ec-3327caf7d76e",
+          "comment": "CA7.1 – a frota (17 casas) já está colocada",
+          "command": "assert",
+          "target": "casasComNavio",
+          "targets": [],
+          "value": "17"
+        },
+        {
+          "id": "10cf97c9-c77f-4fae-aa5c-4ce74003b3be",
+          "comment": "CA7.2 – navios em linha reta, dentro da grelha, sem sobreposição, tamanhos 2,3,3,4,5",
+          "command": "executeScript",
+          "target": "var s={};[...document.querySelectorAll('#battleships .current-player table.table-board td')].filter(td=>td.querySelector('.ship-cell')).forEach(td=>{var k=td.className.split(' ');var m=k[0].match(/cell-(\\d+)-(\\d+)/);(s[k[1]]=s[k[1]]||[]).push([+m[1],+m[2]])});var tam=Object.values(s).map(c=>c.length).sort().join(',');var ok=Object.values(s).every(c=>{var r=c.every(x=>x[0]==c[0][0]),k=c.every(x=>x[1]==c[0][1]);if(!r&&!k)return false;var a=c.map(x=>r?x[1]:x[0]);return Math.max(...a)-Math.min(...a)+1==c.length&&c.every(x=>x[0]>=0&&x[0]<10&&x[1]>=0&&x[1]<10)});return ok&&tam=='2,3,3,4,5'",
+          "targets": [],
+          "value": "frotaValida"
+        },
+        {
+          "id": "b07c39c3-f027-484f-afeb-3817e958b7b7",
+          "comment": "CA7.2 – confirmar que a frota é válida",
+          "command": "assert",
+          "target": "frotaValida",
+          "targets": [],
+          "value": "true"
+        },
+        {
+          "id": "90dddbd4-9449-4e4c-a353-281e99ec309c",
+          "comment": "CA7.3 – guardar a disposição da 1.ª partida",
+          "command": "executeScript",
+          "target": "return [...document.querySelectorAll('#battleships .current-player table.table-board td')].filter(td=>td.querySelector('.ship-cell')).map(td=>td.className.split(' ')[0]).sort().join(',')",
+          "targets": [],
+          "value": "disposicao1"
+        },
+        {
+          "id": "5e84b085-dd1f-4f6e-b018-35e808856a94",
+          "comment": "Mostrar no registo a disposição da 1.ª partida",
+          "command": "echo",
+          "target": "Partida 1: ${disposicao1}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5a621309-45d5-4ccb-a8cf-5d5079915db0",
+          "comment": "CA7.3 – voltar à página do jogo",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0e9e74a4-c9e3-4be8-93ba-01e360ae5604",
+          "comment": "Esperar 2 s que os botões dos modos de jogo fiquem prontos",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eb815651-9b2f-4229-9fd6-379cfbe5357a",
+          "comment": "CA7.3 – começar a 2.ª partida (o nickname já não é pedido)",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c56d0b07-9b91-40d9-aff9-1c8184765823",
+          "comment": "CA7.3 – esperar que os navios da 2.ª partida apareçam",
+          "command": "waitForElementPresent",
+          "target": "css=#battleships .current-player table.table-board td .ship-cell",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "991e4d7d-1b7b-415e-bdc6-8f4b140a454a",
+          "comment": "Esperar 1,5 s que a animação dos navios acabe",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "15ba80b5-f51c-468d-9b42-0cc8d33f0eab",
+          "comment": "CA7.3 – guardar a disposição da 2.ª partida",
+          "command": "executeScript",
+          "target": "return [...document.querySelectorAll('#battleships .current-player table.table-board td')].filter(td=>td.querySelector('.ship-cell')).map(td=>td.className.split(' ')[0]).sort().join(',')",
+          "targets": [],
+          "value": "disposicao2"
+        },
+        {
+          "id": "43f67e4a-015b-4578-89d1-136fadf2b5eb",
+          "comment": "Mostrar no registo a disposição da 2.ª partida",
+          "command": "echo",
+          "target": "Partida 2: ${disposicao2}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7d8c3dcc-a33c-4c20-91ee-ef820b8d51ff",
+          "comment": "CA7.3 – a disposição é diferente",
+          "command": "executeScript",
+          "target": "return '${disposicao1}' !== '${disposicao2}'",
+          "targets": [],
+          "value": "disposicaoMudou"
+        },
+        {
+          "id": "bde3efa4-9d06-415d-a697-bd204a37fe4a",
+          "comment": "CA7.3 – confirmar que a disposição mudou",
+          "command": "assert",
+          "target": "disposicaoMudou",
+          "targets": [],
+          "value": "true"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "5f563412-ab21-41e2-bc11-c28564160600",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "bb8f1715-aa17-48a2-814b-7fbfdb2df117",
+        "9c8b84c2-071c-426c-b3fb-c19484761fa1",
+        "9ef41204-2d81-47f4-be02-dca08e507e2a",
+        "4c2eabf8-c4b7-40c4-84d6-4a139aa4a8da"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/en/battleship"
+  ],
+  "plugins": []
+}
