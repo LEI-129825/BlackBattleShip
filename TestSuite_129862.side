@@ -1,0 +1,1307 @@
+{
+  "id": "fbf0b377-5860-4b0a-8926-4f8c67978781",
+  "version": "2.0",
+  "name": "TestSuite_129862",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "bdb23183-d1ae-4b49-beab-975e30a42f61",
+      "name": "UserStoryTest17",
+      "commands": [
+        {
+          "id": "17000001-0000-0000-0000-000000000001",
+          "comment": "Abrir a página principal do Battleship",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000002",
+          "comment": "Definir largura da janela superior a 1280px",
+          "command": "setWindowSize",
+          "target": "1440x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000099",
+          "comment": "Aguardar carregamento do aviso de cookies",
+          "command": "pause",
+          "target": "6000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000003",
+          "comment": "Contar se o botão de consentimento de cookies está presente",
+          "command": "storeXpathCount",
+          "target": "xpath=//button[contains(@class,'fc-cta-consent')]",
+          "targets": [],
+          "value": "cookieCount"
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000004",
+          "comment": "Aceitar cookies apenas se o aviso aparecer",
+          "command": "if",
+          "target": "${cookieCount} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000005",
+          "comment": "Clicar no botão Consent para fechar o aviso de cookies",
+          "command": "click",
+          "target": "css=.fc-cta-consent > .fc-button-label",
+          "targets": [
+            [
+              "css=.fc-cta-consent > .fc-button-label",
+              "css:finder"
+            ],
+            [
+              "css=button.fc-cta-consent",
+              "css:finder"
+            ],
+            [
+              "xpath=//p[contains(.,'Consent')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000098",
+          "comment": "Aguardar fecho da janela de cookies",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000006",
+          "comment": "Terminar bloco condicional de cookies",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000007",
+          "comment": "CA17.1: Verificar o título da secção Rules of Battleship game online",
+          "command": "assertText",
+          "target": "css=.cms-content > h2:nth-child(2)",
+          "targets": [
+            [
+              "css=.cms-content > h2:nth-child(2)",
+              "css:finder"
+            ],
+            [
+              "xpath=//h2[contains(.,'Rules of Battleship game online')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": "Rules of Battleship game online"
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000008",
+          "comment": "CA17.2 / CA17.3: Verificar regras da grelha 10x10, frota (5, 4, 3, 3, 2), novo disparo após acerto e vitória",
+          "command": "assertText",
+          "target": "css=.cms-content > p:nth-child(3)",
+          "targets": [
+            [
+              "css=.cms-content > p:nth-child(3)",
+              "css:finder"
+            ]
+          ],
+          "value": "Battleship is a turn-based 2-player game. Each player has a 10x10 grid with a fleet of five ships, of 5, 4, 3, 3 and 2 squares, placed at random at the start of the game. The players take turns firing at the opponent's grid and try to sink the enemy fleet. Hits are shown with fire and misses with a water splash. When a player hits an opponent's ship, they can fire again. The player who sinks the whole of their opponent's fleet wins the game."
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000009",
+          "comment": "CA17.4: Verificar subtítulo da subsecção Gifts",
+          "command": "assertText",
+          "target": "css=.cms-content > h3:nth-child(4)",
+          "targets": [
+            [
+              "css=.cms-content > h3:nth-child(4)",
+              "css:finder"
+            ],
+            [
+              "xpath=//h3[contains(.,'Gifts')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": "Gifts"
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000010",
+          "comment": "CA17.4: Verificar descrição dos presentes no tabuleiro",
+          "command": "assertText",
+          "target": "css=.cms-content > p:nth-child(5)",
+          "targets": [
+            [
+              "css=.cms-content > p:nth-child(5)",
+              "css:finder"
+            ]
+          ],
+          "value": "After some moves from both players, gifts may pop up on the board and can be picked up by hitting them with a missile. Gifts contain extra weapons that can be used against your opponent."
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000011",
+          "comment": "CA17.4: Verificar subtítulo da subsecção Weapons",
+          "command": "assertText",
+          "target": "css=.cms-content > h3:nth-child(6)",
+          "targets": [
+            [
+              "css=.cms-content > h3:nth-child(6)",
+              "css:finder"
+            ],
+            [
+              "xpath=//h3[contains(.,'Weapons')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": "Weapons"
+        },
+        {
+          "id": "17000001-0000-0000-0000-000000000012",
+          "comment": "CA17.4: Verificar descrição das quatro armas (Simple, Big, Missile rain e Nuclear)",
+          "command": "assertText",
+          "target": "css=.cms-content > p:nth-child(7)",
+          "targets": [
+            [
+              "css=.cms-content > p:nth-child(7)",
+              "css:finder"
+            ]
+          ],
+          "value": "Simple missile: 1 square of damage, as many shots as you like.\nBig missile: a cross of 5 squares. You start the game with 2.\nMissile rain: up to 7 shots that fall on random squares of the grid.\nNuclear missile: a wide area of 13 squares."
+        }
+      ]
+    },
+    {
+      "id": "ff7bae54-0b27-4bae-a1b2-2f700ca5c024",
+      "name": "UserStoryTest18",
+      "commands": [
+        {
+          "id": "18000001-0000-0000-0000-000000000001",
+          "comment": "Abrir a página principal do Battleship",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000002",
+          "comment": "Definir largura da janela superior a 1280px",
+          "command": "setWindowSize",
+          "target": "1440x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000099",
+          "comment": "Aguardar carregamento do aviso de cookies",
+          "command": "pause",
+          "target": "6000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000003",
+          "comment": "Contar se o botão de consentimento de cookies está presente",
+          "command": "storeXpathCount",
+          "target": "xpath=//button[contains(@class,'fc-cta-consent')]",
+          "targets": [],
+          "value": "cookieCount"
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000004",
+          "comment": "Aceitar cookies apenas se o aviso aparecer",
+          "command": "if",
+          "target": "${cookieCount} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000005",
+          "comment": "Clicar no botão Consent para fechar o aviso de cookies",
+          "command": "click",
+          "target": "css=.fc-cta-consent > .fc-button-label",
+          "targets": [
+            [
+              "css=.fc-cta-consent > .fc-button-label",
+              "css:finder"
+            ],
+            [
+              "css=button.fc-cta-consent",
+              "css:finder"
+            ],
+            [
+              "xpath=//p[contains(.,'Consent')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000098",
+          "comment": "Aguardar fecho da janela de cookies",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000006",
+          "comment": "Terminar bloco condicional de cookies",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000007",
+          "comment": "CA18.1: Verificar título da secção Frequently asked questions",
+          "command": "assertText",
+          "target": "css=.col-12 > h2",
+          "targets": [
+            [
+              "css=.col-12 > h2",
+              "css:finder"
+            ],
+            [
+              "xpath=//h2[contains(.,'Frequently asked questions')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": "Frequently asked questions"
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000008",
+          "comment": "CA18.1: Verificar 1.ª pergunta da FAQ",
+          "command": "assertText",
+          "target": "css=h3:nth-child(3)",
+          "targets": [],
+          "value": "How do you win at Battleship?"
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000009",
+          "comment": "CA18.2: Verificar resposta visível logo abaixo da 1.ª pergunta",
+          "command": "assertText",
+          "target": "css=p:nth-child(4)",
+          "targets": [],
+          "value": "Sink your opponent's entire fleet before they sink yours. Every hit lets you fire again, so start near the center of the grid and, once you hit a ship, target the squares around it to finish it off. Keep your special weapons for the moments when they can reach a ship you have already found."
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000010",
+          "comment": "CA18.1: Verificar 2.ª pergunta da FAQ",
+          "command": "assertText",
+          "target": "css=h3:nth-child(5)",
+          "targets": [],
+          "value": "How many ships are in Battleship?"
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000011",
+          "comment": "CA18.2: Verificar resposta visível logo abaixo da 2.ª pergunta",
+          "command": "assertText",
+          "target": "css=p:nth-child(6)",
+          "targets": [],
+          "value": "Each player has five ships: one of 5 squares, one of 4, two of 3 and one of 2, so 17 squares in all to sink. On papergames.io the fleet is placed at random on your 10x10 grid when the game starts, so you can start firing right away."
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000012",
+          "comment": "CA18.1: Verificar 3.ª pergunta da FAQ",
+          "command": "assertText",
+          "target": "css=h3:nth-child(7)",
+          "targets": [],
+          "value": "What is the best Battleship strategy?"
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000013",
+          "comment": "CA18.2: Verificar resposta visível logo abaixo da 3.ª pergunta",
+          "command": "assertText",
+          "target": "css=p:nth-child(8)",
+          "targets": [],
+          "value": "Fire at the center first and shoot only every other square, in a checkerboard pattern: every ship covers at least two squares, so none can hide between your shots. After a hit, try the four squares around it, then follow the line until the ship sinks. Use the big missile where a ship is likely."
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000014",
+          "comment": "CA18.1: Verificar 4.ª pergunta da FAQ",
+          "command": "assertText",
+          "target": "css=h3:nth-child(9)",
+          "targets": [],
+          "value": "What weapons can I use in Battleship?"
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000015",
+          "comment": "CA18.2: Verificar resposta visível logo abaixo da 4.ª pergunta",
+          "command": "assertText",
+          "target": "css=p:nth-child(10)",
+          "targets": [],
+          "value": "Besides the simple missile, you start with 2 big missiles, which hit a cross of 5 squares. Gifts appear on the board during the game: hit one to collect a weapon, such as another big missile, the missile rain (7 random squares) or the nuclear missile (13 squares)."
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000016",
+          "comment": "CA18.1: Verificar 5.ª pergunta da FAQ",
+          "command": "assertText",
+          "target": "css=h3:nth-child(11)",
+          "targets": [],
+          "value": "Can I play Battleship against the computer?"
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000017",
+          "comment": "CA18.2: Verificar resposta visível logo abaixo da 5.ª pergunta",
+          "command": "assertText",
+          "target": "css=p:nth-child(12)",
+          "targets": [],
+          "value": "Yes. Choose \"Play vs robot\" to face our bot at any hour, or choose \"Play online\" to be matched with another player. To play someone you know, choose \"Play with a friend\" and send them the link: the game starts as soon as they join."
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000018",
+          "comment": "CA18.1: Verificar 6.ª pergunta da FAQ",
+          "command": "assertText",
+          "target": "css=h3:nth-child(13)",
+          "targets": [],
+          "value": "How big is the Battleship board?"
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000019",
+          "comment": "CA18.2: Verificar resposta visível logo abaixo da 6.ª pergunta",
+          "command": "assertText",
+          "target": "css=p:nth-child(14)",
+          "targets": [],
+          "value": "Each player has a 10x10 grid, 100 squares, and the ships are placed randomly at the start of the game, so you can start firing right away. You fire at your opponent's grid and watch your own fleet on the other one."
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000020",
+          "comment": "CA18.1 / CA18.3: Verificar 7.ª pergunta da FAQ",
+          "command": "assertText",
+          "target": "css=h3:nth-child(15)",
+          "targets": [],
+          "value": "Is Battleship free on papergames.io?"
+        },
+        {
+          "id": "18000001-0000-0000-0000-000000000021",
+          "comment": "CA18.2 / CA18.3: Verificar resposta indicando que o jogo é gratuito e jogável como convidado",
+          "command": "assertText",
+          "target": "css=p:nth-child(16)",
+          "targets": [],
+          "value": "Yes, 100% free. You play directly in your browser, on desktop or mobile, and you can play as a guest without creating an account. Share a link to play with a friend, play the computer, or join the daily tournament at no cost."
+        }
+      ]
+    },
+    {
+      "id": "66851d45-a450-4ad3-a7c7-4e72e10273fd",
+      "name": "UserStoryTest9",
+      "commands": [
+        {
+          "id": "09000001-0000-0000-0000-000000000001",
+          "comment": "Abrir a página principal do Battleship",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000002",
+          "comment": "Definir largura da janela superior a 1280px",
+          "command": "setWindowSize",
+          "target": "1440x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000099",
+          "comment": "Aguardar carregamento do aviso de cookies",
+          "command": "pause",
+          "target": "6000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000003",
+          "comment": "Contar se o botão de consentimento de cookies está presente",
+          "command": "storeXpathCount",
+          "target": "xpath=//button[contains(@class,'fc-cta-consent')]",
+          "targets": [],
+          "value": "cookieCount"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000004",
+          "comment": "Aceitar cookies apenas se o aviso aparecer",
+          "command": "if",
+          "target": "${cookieCount} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000005",
+          "comment": "Clicar no botão Consent para fechar o aviso de cookies",
+          "command": "click",
+          "target": "css=.fc-cta-consent > .fc-button-label",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000098",
+          "comment": "Aguardar fecho da janela de cookies",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000006",
+          "comment": "Terminar bloco condicional de cookies",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000007",
+          "comment": "Clicar em Play vs robot para iniciar partida",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+              "xpath:innerText"
+            ],
+            [
+              "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000090",
+          "comment": "Aguardar abertura eventual da janela Who are you?",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000091",
+          "comment": "Verificar se a janela de nickname foi apresentada",
+          "command": "storeXpathCount",
+          "target": "xpath=//mat-dialog-container//input[@type='text']",
+          "targets": [],
+          "value": "nicknameModalCount"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000092",
+          "comment": "Introduzir nickname apenas se o modal aparecer",
+          "command": "if",
+          "target": "${nicknameModalCount} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000095",
+          "comment": "Aguardar que o campo Nickname fique editável após animação do modal",
+          "command": "waitForElementEditable",
+          "target": "xpath=//mat-dialog-container//input[@type='text']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000096",
+          "comment": "Pausar brevemente para concluir transição do diálogo",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000097",
+          "comment": "Focar o campo Nickname",
+          "command": "click",
+          "target": "xpath=//mat-dialog-container//input[@type='text']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000009",
+          "comment": "Introduzir nickname de convidado",
+          "command": "executeScript",
+          "target": "const el = document.querySelector('mat-dialog-container input[type=\"text\"]'); Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(el, 'TesteJoao'); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000010",
+          "comment": "Confirmar nickname clicando em Continue",
+          "command": "click",
+          "target": "xpath=//mat-dialog-container//button[contains(normalize-space(.), 'Continue')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000093",
+          "comment": "Terminar bloco condicional de nickname",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000011",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 1",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000012",
+          "comment": "Disparar na casa (4,4) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-4-4')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000013",
+          "comment": "CA9.3: Verificar que o resultado do disparo em (4,4) surge em menos de 2 segundos",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-4-4')]//*[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [],
+          "value": "2000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000114",
+          "comment": "Aguardar atualização de turno após disparo 1",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000014",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 2",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000015",
+          "comment": "Disparar na casa (4,5) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-4-5')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000016",
+          "comment": "CA9.3: Verificar que o resultado do disparo em (4,5) surge em menos de 2 segundos",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-4-5')]//*[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [],
+          "value": "2000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000117",
+          "comment": "Aguardar atualização de turno após disparo 2",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000017",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 3",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000018",
+          "comment": "Disparar na casa (5,4) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-5-4')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000119",
+          "comment": "Aguardar atualização de turno após disparo 3",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000019",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 4",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000020",
+          "comment": "Disparar na casa (5,5) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-5-5')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000121",
+          "comment": "Aguardar atualização de turno após disparo 4",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000021",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 5",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000022",
+          "comment": "Disparar na casa (3,3) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-3-3')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000123",
+          "comment": "Aguardar atualização de turno após disparo 5",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000023",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 6",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000024",
+          "comment": "Disparar na casa (3,6) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-3-6')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000125",
+          "comment": "Aguardar atualização de turno após disparo 6",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000025",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 7",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000026",
+          "comment": "Disparar na casa (6,3) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-6-3')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000127",
+          "comment": "Aguardar atualização de turno após disparo 7",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000027",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 8",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000028",
+          "comment": "Disparar na casa (6,6) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-6-6')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000129",
+          "comment": "Aguardar atualização de turno após disparo 8",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000029",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 9",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000030",
+          "comment": "Disparar na casa (2,4) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-2-4')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000131",
+          "comment": "Aguardar atualização de turno após disparo 9",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000031",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 10",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000032",
+          "comment": "Disparar na casa (7,5) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-7-5')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000133",
+          "comment": "Aguardar atualização de turno após disparo 10",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000033",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 11",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000034",
+          "comment": "Disparar na casa (4,2) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-4-2')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000135",
+          "comment": "Aguardar atualização de turno após disparo 11",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000035",
+          "comment": "CA9.4/CA9.5: Aguardar pela vez do jogador antes do disparo 12",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000036",
+          "comment": "Disparar na casa (5,7) da grelha adversária",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-5-7')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000037",
+          "comment": "CA9.1: Verificar símbolo de fogo (.hit.fire) num acerto na grelha adversária",
+          "command": "assertElementPresent",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//*[contains(@class,'hit') and contains(@class,'fire')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000038",
+          "comment": "CA9.2: Verificar marcador escuro (.no-hit) num falhanço na grelha adversária",
+          "command": "assertElementPresent",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//*[contains(@class,'no-hit')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09000001-0000-0000-0000-000000000039",
+          "comment": "CA9.6: Verificar que o adversário disparou e marcou uma casa na minha grelha",
+          "command": "assertElementPresent",
+          "target": "xpath=(//table[contains(@class,'table-board')])[1]//*[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "eb4023e4-1b92-4e41-9c97-aea00ae35664",
+      "name": "UserStoryTest11",
+      "commands": [
+        {
+          "id": "11000001-0000-0000-0000-000000000001",
+          "comment": "Abrir a página principal do Battleship",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000002",
+          "comment": "Definir largura da janela superior a 1280px",
+          "command": "setWindowSize",
+          "target": "1440x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000099",
+          "comment": "Aguardar carregamento do aviso de cookies",
+          "command": "pause",
+          "target": "6000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000003",
+          "comment": "Contar se o botão de consentimento de cookies está presente",
+          "command": "storeXpathCount",
+          "target": "xpath=//button[contains(@class,'fc-cta-consent')]",
+          "targets": [],
+          "value": "cookieCount"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000004",
+          "comment": "Aceitar cookies apenas se o aviso aparecer",
+          "command": "if",
+          "target": "${cookieCount} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000005",
+          "comment": "Clicar no botão Consent para fechar o aviso de cookies",
+          "command": "click",
+          "target": "css=.fc-cta-consent > .fc-button-label",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000098",
+          "comment": "Aguardar fecho da janela de cookies",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000006",
+          "comment": "Terminar bloco condicional de cookies",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000007",
+          "comment": "Clicar em Play vs robot para iniciar partida",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.), 'Play vs robot')]",
+              "xpath:innerText"
+            ],
+            [
+              "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+              "css:finder"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000090",
+          "comment": "Aguardar abertura eventual da janela Who are you?",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000091",
+          "comment": "Verificar se a janela de nickname foi apresentada",
+          "command": "storeXpathCount",
+          "target": "xpath=//mat-dialog-container//input[@type='text']",
+          "targets": [],
+          "value": "nicknameModalCount"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000092",
+          "comment": "Introduzir nickname apenas se o modal aparecer",
+          "command": "if",
+          "target": "${nicknameModalCount} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000095",
+          "comment": "Aguardar que o campo Nickname fique editável após animação do modal",
+          "command": "waitForElementEditable",
+          "target": "xpath=//mat-dialog-container//input[@type='text']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000096",
+          "comment": "Pausar brevemente para concluir transição do diálogo",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000097",
+          "comment": "Focar o campo Nickname",
+          "command": "click",
+          "target": "xpath=//mat-dialog-container//input[@type='text']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000009",
+          "comment": "Introduzir nickname de convidado",
+          "command": "executeScript",
+          "target": "const el = document.querySelector('mat-dialog-container input[type=\"text\"]'); Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(el, 'TesteJoao'); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000010",
+          "comment": "Confirmar nickname clicando em Continue",
+          "command": "click",
+          "target": "xpath=//mat-dialog-container//button[contains(normalize-space(.), 'Continue')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000093",
+          "comment": "Terminar bloco condicional de nickname",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000011",
+          "comment": "Aguardar pelo início da partida e pela vez do jogador",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000094",
+          "comment": "Aguardar renderização completa da barra de armas",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000012",
+          "comment": "CA11.1: Verificar que o míssil simples está selecionado por omissão",
+          "command": "assertElementPresent",
+          "target": "css=.weapon-button.is-selected",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000112",
+          "comment": "CA11.1: Garantir que o míssil grande não está selecionado inicialmente",
+          "command": "assertElementNotPresent",
+          "target": "css=.weapon-button:nth-child(3).is-selected",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000013",
+          "comment": "CA11.1: Verificar que o contador do míssil grande mostra 2",
+          "command": "assertText",
+          "target": "css=.weapon-button:nth-child(3) > .badge",
+          "targets": [],
+          "value": "2"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000014",
+          "comment": "CA11.2: Clicar no botão do míssil grande",
+          "command": "click",
+          "target": "css=.weapon-button:nth-child(3) > img",
+          "targets": [
+            [
+              "css=.weapon-button:nth-child(3) > img",
+              "css:finder"
+            ],
+            [
+              "xpath=//img[@alt='missile']",
+              "xpath:img"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000015",
+          "comment": "CA11.2: Verificar que o míssil grande fica destacado como arma ativa",
+          "command": "assertElementPresent",
+          "target": "css=.weapon-button:nth-child(3).is-selected",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000016",
+          "comment": "CA11.3: Disparar o 1.º míssil grande na casa interior (2,2)",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-2-2')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000017",
+          "comment": "CA11.3: Aguardar marcação na casa central (2,2)",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-2-2')]//*[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000117",
+          "comment": "Aguardar conclusão da animação em cruz do 1.º míssil grande",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000018",
+          "comment": "CA11.3: Verificar casa superior (1,2) marcada",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-1-2')]//*[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [],
+          "value": "3000"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000019",
+          "comment": "CA11.3: Verificar casa inferior (3,2) marcada",
+          "command": "assertElementPresent",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-3-2')]//*[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000020",
+          "comment": "CA11.3: Verificar casa esquerda (2,1) marcada",
+          "command": "assertElementPresent",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-2-1')]//*[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000021",
+          "comment": "CA11.3: Verificar casa direita (2,3) marcada",
+          "command": "assertElementPresent",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-2-3')]//*[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000022",
+          "comment": "CA11.4: Verificar que o contador do míssil grande desce para 1",
+          "command": "assertText",
+          "target": "css=.weapon-button:nth-child(3) > .badge",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000023",
+          "comment": "CA11.4: Verificar que o míssil simples volta a ser a arma ativa",
+          "command": "assertElementPresent",
+          "target": "css=.weapon-button.is-selected",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000123",
+          "comment": "CA11.4: Confirmar que o míssil grande deixou de estar selecionado",
+          "command": "assertElementNotPresent",
+          "target": "css=.weapon-button:nth-child(3).is-selected",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000124",
+          "comment": "Aguardar atualização de turno após 1.º míssil grande",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000024",
+          "comment": "CA11.5: Aguardar pela vez do jogador para usar o 2.º míssil grande",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000025",
+          "comment": "CA11.5: Selecionar o 2.º míssil grande",
+          "command": "click",
+          "target": "css=.weapon-button:nth-child(3) > img",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000026",
+          "comment": "CA11.5: Disparar o 2.º míssil grande na casa interior (5,6)",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-5-6')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000027",
+          "comment": "CA11.5: Aguardar marcação na casa (5,6)",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-5-6')]//*[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000127",
+          "comment": "Aguardar conclusão da animação em cruz do 2.º míssil grande",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000028",
+          "comment": "CA11.5: Verificar que o contador do míssil grande passa para 0",
+          "command": "assertText",
+          "target": "css=.weapon-button:nth-child(3) > .badge",
+          "targets": [],
+          "value": "0"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000129",
+          "comment": "Aguardar atualização de turno após 2.º míssil grande",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000029",
+          "comment": "CA11.5: Aguardar pela vez do jogador antes de tentar selecionar o míssil grande esgotado",
+          "command": "waitForElementVisible",
+          "target": "css=.attack-text",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000030",
+          "comment": "CA11.5: Clicar no botão do míssil grande com contador a 0",
+          "command": "click",
+          "target": "css=.weapon-button:nth-child(3) > img",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000031",
+          "comment": "CA11.5: Tentar disparar na casa (7,2) sem cargas de míssil grande",
+          "command": "click",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-7-2')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000032",
+          "comment": "Aguardar resposta da interface após tentativa de disparo",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000033",
+          "comment": "CA11.5: Confirmar que o contador do míssil grande permanece a 0",
+          "command": "assertText",
+          "target": "css=.weapon-button:nth-child(3) > .badge",
+          "targets": [],
+          "value": "0"
+        },
+        {
+          "id": "11000001-0000-0000-0000-000000000034",
+          "comment": "CA11.5: Confirmar que não foi disparado um ataque em cruz (casa adjacente 6,2 intacta)",
+          "command": "assertElementNotPresent",
+          "target": "xpath=(//table[contains(@class,'table-board')])[2]//td[contains(@class,'cell-6-2')]//*[contains(@class,'hit') or contains(@class,'no-hit')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "debb64ec-7498-4fde-ab00-16c86b5efa66",
+      "name": "TestSuite_129862",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "bdb23183-d1ae-4b49-beab-975e30a42f61",
+        "ff7bae54-0b27-4bae-a1b2-2f700ca5c024",
+        "66851d45-a450-4ad3-a7c7-4e72e10273fd",
+        "eb4023e4-1b92-4e41-9c97-aea00ae35664"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/en/battleship"
+  ],
+  "plugins": []
+}
