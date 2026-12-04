@@ -19,7 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * do ficheiro {@code TestSuite_129862.side}.
  * </p>
  */
-class UserStory11Test {
+class
+UserStory11Test {
 
     private static final String NICKNAME = "TesteJoaoUS11";
 
