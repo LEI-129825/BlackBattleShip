@@ -2,7 +2,8 @@
 
 **Engenharia de Software · Ficha laboratorial nº 5 · LEI 2026/2027**
 
-> 🎬 **Vídeo de demonstração:** *(link do YouTube a adicionar no final da Parte 2)*
+# BlackBattleShip
+**Vídeo de demonstração (Selenide + Allure):** https://youtu.be/X9Ii7VpfbLY
 
 ## Membros do Grupo
 
